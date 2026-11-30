@@ -153,6 +153,9 @@ public class OrganisationLocationListView :
 
     public async Task Handle(DbConnection dbConnection, DbTransaction dbTransaction, IEnvelope<OrganisationLocationAdded> message)
     {
+        if (message.Body.OrganisationLocationId == Guid.Empty)
+            return;
+
         var organisationLocationListItem = new OrganisationLocationListItem(
             message.Body.OrganisationLocationId,
             message.Body.OrganisationId,
@@ -244,6 +247,9 @@ public class OrganisationLocationListView :
 
     public async Task Handle(DbConnection dbConnection, DbTransaction dbTransaction, IEnvelope<OrganisationLocationUpdated> message)
     {
+        if (message.Body.OrganisationLocationId == Guid.Empty)
+            return;
+
         await using var context = ContextFactory.CreateTransactional(dbConnection, dbTransaction);
         var organisationLocationListItem = context.OrganisationLocationList.Single(b => b.OrganisationLocationId == message.Body.OrganisationLocationId);
 
@@ -313,6 +319,9 @@ public class OrganisationLocationListView :
 
     public async Task Handle(DbConnection dbConnection, DbTransaction dbTransaction, IEnvelope<OrganisationLocationRemoved> message)
     {
+        if (message.Body.OrganisationLocationId == Guid.Empty)
+            return;
+
         await using var context = ContextFactory.CreateTransactional(dbConnection, dbTransaction);
         var organisationLocationListItem = context.OrganisationLocationList.Single(b => b.OrganisationLocationId == message.Body.OrganisationLocationId);
 
