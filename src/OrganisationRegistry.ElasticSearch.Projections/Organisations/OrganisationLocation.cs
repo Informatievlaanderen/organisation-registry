@@ -56,7 +56,12 @@ public class OrganisationLocation :
     }
 
     public async Task<IElasticChange> Handle(DbConnection dbConnection, DbTransaction dbTransaction, IEnvelope<OrganisationLocationAdded> message)
-        => await AddOrganisationLocation(message.Body.OrganisationId, message.Body.LocationId, message.Body.LocationFormattedAddress, message.Body.IsMainLocation, message.Body.LocationTypeId, message.Body.LocationTypeName, message.Body.ValidFrom, message.Body.ValidTo, message.Number, message.Timestamp, message.Body.OrganisationLocationId, _store);
+    {
+        if (message.Body.OrganisationLocationId == Guid.Empty)
+            return new ElasticNoChange();
+
+        return await AddOrganisationLocation(message.Body.OrganisationId, message.Body.LocationId, message.Body.LocationFormattedAddress, message.Body.IsMainLocation, message.Body.LocationTypeId, message.Body.LocationTypeName, message.Body.ValidFrom, message.Body.ValidTo, message.Number, message.Timestamp, message.Body.OrganisationLocationId, _store);
+    }
 
     public async Task<IElasticChange> Handle(DbConnection dbConnection, DbTransaction dbTransaction, IEnvelope<KboRegisteredOfficeOrganisationLocationAdded> message)
         => await AddOrganisationLocation(message.Body.OrganisationId, message.Body.LocationId, message.Body.LocationFormattedAddress, message.Body.IsMainLocation, message.Body.LocationTypeId, message.Body.LocationTypeName, message.Body.ValidFrom, message.Body.ValidTo, message.Number, message.Timestamp, message.Body.OrganisationLocationId, _store);
@@ -112,7 +117,11 @@ public class OrganisationLocation :
     }
 
     public async Task<IElasticChange> Handle(DbConnection dbConnection, DbTransaction dbTransaction, IEnvelope<OrganisationLocationUpdated> message)
-        => await UpdateOrganisationLocation(
+    {
+        if (message.Body.OrganisationLocationId == Guid.Empty)
+            return new ElasticNoChange();
+
+        return await UpdateOrganisationLocation(
             message.Body.OrganisationId,
             message.Number,
             message.Timestamp,
@@ -125,6 +134,7 @@ public class OrganisationLocation :
             message.Body.ValidFrom,
             message.Body.ValidTo,
             _store);
+    }
 
     private static async Task<IElasticChange> AddOrganisationLocation(Guid organisationId, Guid locationId, string locationFormattedAddress, bool isMainLocation, Guid? locationTypeId, string? locationTypeName, DateTime? validFrom, DateTime? validTo, int documentChangeId, DateTimeOffset timestamp, Guid organisationLocationId, IEventStore store)
     {
@@ -247,6 +257,9 @@ public class OrganisationLocation :
 
                 foreach (var (key, value) in locationsToTerminate)
                 {
+                    if (key == Guid.Empty)
+                        continue;
+
                     var organisationLocation =
                         document
                             .Locations
@@ -275,6 +288,10 @@ public class OrganisationLocation :
 
                 foreach (var (key, value) in locationsToTerminate)
                 {
+                    // the aggregate still holds the location with the empty id, the document does not
+                    if (key == Guid.Empty)
+                        continue;
+
                     var organisationLocation =
                         document
                             .Locations
@@ -288,6 +305,9 @@ public class OrganisationLocation :
 
     public async Task<IElasticChange> Handle(DbConnection dbConnection, DbTransaction dbTransaction, IEnvelope<OrganisationLocationRemoved> message)
     {
+        if (message.Body.OrganisationLocationId == Guid.Empty)
+            return new ElasticNoChange();
+
         return await new ElasticPerDocumentChange<OrganisationDocument>(
             message.Body.OrganisationId,
             document =>

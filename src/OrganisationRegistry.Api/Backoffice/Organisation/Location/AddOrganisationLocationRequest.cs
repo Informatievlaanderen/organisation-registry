@@ -40,6 +40,10 @@ public class AddOrganisationLocationInternalRequestValidator : AbstractValidator
             .NotEmpty()
             .WithMessage("Location Id is required.");
 
+        RuleFor(x => x.Body.OrganisationLocationId)
+            .NotEmpty()
+            .WithMessage("OrganisationLocation Id is required.");
+
         RuleFor(x => x.Body.ValidTo)
             .GreaterThanOrEqualTo(x => x.Body.ValidFrom)
             .When(x => x.Body.ValidFrom.HasValue)
