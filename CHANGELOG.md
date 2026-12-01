@@ -1,3 +1,10 @@
+## [1.347.2](https://github.com/informatievlaanderen/organisation-registry/compare/v1.347.1...v1.347.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* or-3861 require organisationLocationId when adding an organisation location ([4ac8eac](https://github.com/informatievlaanderen/organisation-registry/commit/4ac8eacb1b93a016e4dedac4f9d99cdcb3f9a83b))
+
 ## [1.347.1](https://github.com/informatievlaanderen/organisation-registry/compare/v1.347.0...v1.347.1) (2026-11-27)
 
 
