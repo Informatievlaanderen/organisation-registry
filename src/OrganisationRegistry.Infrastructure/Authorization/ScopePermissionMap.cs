@@ -77,6 +77,7 @@ public static class ScopePermissionMap
                 Permission.PeopleFunctionsRead,
                 Permission.PeopleCapacitiesRead,
 
+                Permission.ParametersRead,
                 Permission.ParametersLocationsWrite,
                 Permission.ParametersBuildingsWrite,
                 Permission.ParametersInformationSystemsWrite,
