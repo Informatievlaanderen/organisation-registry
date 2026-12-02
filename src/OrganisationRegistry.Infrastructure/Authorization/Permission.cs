@@ -231,6 +231,7 @@ public enum Permission
     // default BackofficeUser policy (any authenticated backoffice user), and
     // some also accept the corresponding CanManage* permission so a scoped
     // manager can still populate its own dropdowns (see the relevant *Controller).
+    ParametersRead,
     ParametersLocationsWrite,
     ParametersBuildingsWrite,
     ParametersInformationSystemsWrite,

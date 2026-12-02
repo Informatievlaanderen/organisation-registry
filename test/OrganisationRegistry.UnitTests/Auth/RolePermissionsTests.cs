@@ -34,6 +34,7 @@ public class RolePermissionsTests
             "delegations:read",
             "delegations:write",
             "delegations:delete",
+            "parameters:read",
             "parameters.locations:write",
             "parameters.buildings:write",
             "parameters.information-systems:write",
@@ -65,10 +66,8 @@ public class RolePermissionsTests
             "system:read",
         });
 
-        // There is no Parameters*Read permission: reading a master-data list is
-        // open to any authenticated backoffice user (see GlobalPermissionTranslator),
-        // so it carries no per-role signal and is never surfaced on /v1/me.
-        result.Should().NotContain("parameters:read");
+        // Only the single aggregate parameters:read is surfaced; there are no
+        // per-resource read strings.
         result.Should().NotContain("parameters.organisation-classification-types:read");
 
         // Bare family/aggregate flags and "imports" are deliberately not
@@ -97,6 +96,7 @@ public class RolePermissionsTests
             "delegations:read",
             "delegations:write",
             "delegations:delete",
+            "parameters:read",
             "reports:read",
             "system:read",
             "people:write",

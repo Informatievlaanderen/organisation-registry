@@ -28,11 +28,12 @@ using OrganisationRegistry.Infrastructure.Authorization;
 /// are scoped to an individual organisation's detail page and are not relevant to
 /// global nav visibility, so they are intentionally not translated here.
 ///
-/// There is no <c>Parameters*Read</c> permission: reading a master-data list is
-/// open to any authenticated backoffice user (see the parameter list
-/// controllers), so it carries no per-role signal for nav visibility. Only the
-/// write/delete grants (which remain AlgemeenBeheerder/Developer-only today)
-/// are translated into <c>parameters.&lt;resource&gt;:write</c> and
+/// There is no per-resource <c>Parameters*Read</c> permission: reading a master-data
+/// list is open to any authenticated backoffice user (see the parameter list
+/// controllers). The single <see cref="Permission.ParametersRead"/> grant
+/// (AlgemeenBeheerder/Developer) is surfaced as <c>parameters:read</c>. The
+/// write/delete grants (also AlgemeenBeheerder/Developer-only today) are
+/// translated into <c>parameters.&lt;resource&gt;:write</c> and
 /// <c>parameters.&lt;resource&gt;:delete</c>.
 ///
 /// <see cref="Permission.System"/> is a single, unsplit permission covering
@@ -82,6 +83,9 @@ public static class GlobalPermissionTranslator
 
         if (permissions.Contains(Permission.System))
             result.Add("system:read");
+
+        if (permissions.Contains(Permission.ParametersRead))
+            result.Add("parameters:read");
 
         foreach (var entry in permissions)
         {
