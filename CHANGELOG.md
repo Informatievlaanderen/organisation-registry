@@ -1,3 +1,15 @@
+# [1.348.0](https://github.com/informatievlaanderen/organisation-registry/compare/v1.347.2...v1.348.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **OR-3876:** fix tests ([0dbeea8](https://github.com/informatievlaanderen/organisation-registry/commit/0dbeea8440568a618573b28e4074353bcfb3f0c5))
+
+
+### Features
+
+* **OR-3876:** add parameters:read permission for role AlgemeenBeheerder ([4fb8e21](https://github.com/informatievlaanderen/organisation-registry/commit/4fb8e21e6c5c6f8aa701724eb0078a15394eea39))
+
 ## [1.347.2](https://github.com/informatievlaanderen/organisation-registry/compare/v1.347.1...v1.347.2) (2026-12-01)
 
 
