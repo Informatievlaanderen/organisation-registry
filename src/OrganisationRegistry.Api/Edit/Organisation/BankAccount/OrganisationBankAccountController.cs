@@ -66,14 +66,14 @@ public class OrganisationBankAccountController : EditApiController
             new { organisationId = organisationId, id = command.OrganisationBankAccountId });
     }
 
-    /// <summary>Pas een organisatiesleutel aan.</summary>
+    /// <summary>Pas een bankrekeningnummer aan.</summary>
     /// <remarks>Past een bankrekeningnummer aan voor een organisatie.
     /// <br />
     /// Hetzelfde bankrekeningnummer mag niet overlappen in tijd met eenzelfde bankrekeningnummer binnen een organisatie.</remarks>
     /// <param name="organisationId">Id van de organisatie.</param>
-    /// <param name="organisationBankAccountId">Id van de organisatiesleutel.</param>
+    /// <param name="organisationBankAccountId">Id van het bankrekeningnummer.</param>
     /// <param name="message"></param>
-    /// <response code="200">Indien de organisatiesleutel succesvol is aangepast.</response>
+    /// <response code="200">Indien het bankrekeningnummer succesvol is aangepast.</response>
     /// <response code="400">Indien er validatiefouten zijn.</response>
     [HttpPut("{organisationBankAccountId:guid}")]
     [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]

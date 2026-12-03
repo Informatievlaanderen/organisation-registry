@@ -481,6 +481,15 @@ public class Startup
 
     private const string SchermApiIntro =
         "\n\n" +
+        "## Overzicht\n\n" +
+        "De documentatie is opgedeeld in vier delen:\n\n" +
+        "| Deel | Waarvoor | Toegang |\n" +
+        "|---|---|---|\n" +
+        "| **Authenticatie** | Aanmelden en gegevens van de huidige gebruiker | Zie de endpoints |\n" +
+        "| **Scherm APIs** | Beheers-API's van de beheerinterface: organisaties, organen, personen, parameters, rapporten, administratie en bulkimport | ACM/IDM Bearer-token voor de beschermde endpoints, de andere zijn anoniem |\n" +
+        "| **Edit API** | Organisaties, contactgegevens, bankrekeningnummers, classificaties en sleutels aanmaken of aanpassen vanuit andere systemen | Beschermd: Bearer-token met de vereiste scope |\n" +
+        "| **Zoeken en export** | Zoeken, Power BI-exports en datadump | Anoniem |\n\n" +
+        "---\n\n" +
         "## Scherm APIs \u2014 algemene werking\n\n" +
         "De **Scherm APIs** zijn de interne beheers-API's van het Organisatieregister van Digitaal Vlaanderen. " +
         "Ze zijn uitsluitend bedoeld voor gebruik door de beheerinterface en vereisen authenticatie via **ACM/IDM**.\n\n" +

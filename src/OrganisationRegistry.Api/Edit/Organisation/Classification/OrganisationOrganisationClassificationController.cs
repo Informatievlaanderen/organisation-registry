@@ -34,8 +34,8 @@ public class OrganisationOrganisationClassificationController : EditApiControlle
     {
     }
 
-    /// <summary>Voeg een organisatieclassificate toe.</summary>
-    /// <remarks>Voegt een organisatieclassificate toe aan een organisatie.
+    /// <summary>Voeg een organisatieclassificatie toe.</summary>
+    /// <remarks>Voegt een organisatieclassificatie toe aan een organisatie.
     /// <br />
     /// Dezelfde organisatieclassificatie mag niet overlappen in tijd met eenzelfde organisatieclassificatie binnen een organisatie.</remarks>
     /// <param name="organisationId">Id van de organisatie.</param>
@@ -67,14 +67,14 @@ public class OrganisationOrganisationClassificationController : EditApiControlle
                 new { organisationId = organisationId, id = command.OrganisationOrganisationClassificationId }));
     }
 
-    /// <summary>Pas een organisatiesleutel aan.</summary>
-    /// <remarks>Past een bankrekeningnummer aan voor een organisatie.
+    /// <summary>Pas een organisatieclassificatie aan.</summary>
+    /// <remarks>Past een organisatieclassificatie aan voor een organisatie.
     /// <br />
-    /// Hetzelfde bankrekeningnummer mag niet overlappen in tijd met eenzelfde bankrekeningnummer binnen een organisatie.</remarks>
+    /// Dezelfde organisatieclassificatie mag niet overlappen in tijd met eenzelfde organisatieclassificatie binnen een organisatie.</remarks>
     /// <param name="organisationId">Id van de organisatie.</param>
-    /// <param name="organisationOrganisationClassificationId">Id van de organisatiesleutel.</param>
+    /// <param name="organisationOrganisationClassificationId">Id van de organisatieclassificatie.</param>
     /// <param name="message"></param>
-    /// <response code="200">Indien de organisatiesleutel succesvol is aangepast.</response>
+    /// <response code="200">Indien de organisatieclassificatie succesvol is aangepast.</response>
     /// <response code="400">Indien er validatiefouten zijn.</response>
     [HttpPut("{organisationOrganisationClassificationId:guid}")]
     [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
