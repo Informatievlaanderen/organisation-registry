@@ -1,3 +1,11 @@
+## [1.348.1](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.0...v1.348.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **3880:** cleanup docs page ([3864243](https://github.com/informatievlaanderen/organisation-registry/commit/38642436ebc8b88154ed5957cd38d8c9676cb1c7))
+* **OR-3880:** swagger docs + openapi json ([43025b5](https://github.com/informatievlaanderen/organisation-registry/commit/43025b5289748ecc95da534a66b03c7dea03d317))
+
 # [1.348.0](https://github.com/informatievlaanderen/organisation-registry/compare/v1.347.2...v1.348.0) (2026-12-02)
 
 
