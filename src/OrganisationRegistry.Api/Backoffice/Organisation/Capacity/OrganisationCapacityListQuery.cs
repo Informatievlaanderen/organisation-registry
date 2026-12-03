@@ -22,6 +22,7 @@ public class OrganisationCapacityListQueryResult
 
     public bool IsActive { get; }
 
+    /// <summary>Legacy flag, always equal to <c>permissions.canEdit</c>. Use <c>permissions</c> instead.</summary>
     public bool IsEditable { get; }
 
     public ResourceEditAndDeletePermissions Permissions { get; }

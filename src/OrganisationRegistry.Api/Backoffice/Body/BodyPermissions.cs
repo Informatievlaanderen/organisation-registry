@@ -5,8 +5,8 @@ using OrganisationRegistry.Infrastructure.Authorization;
 using OrganisationRegistry.Infrastructure.Authorization.Restrictions;
 
 /// <summary>
-/// Per-body (orgaan) capability summary for the current caller, returned on body
-/// list items so the UI can gate tabs and actions without re-deriving
+/// Per-body (orgaan) capability summary for the current caller, returned in the <c>permissions</c> property of the body
+/// detail response so the UI can gate tabs and actions without re-deriving
 /// authorization.
 ///
 /// Each feature flag answers "may this user manage this feature on this body?".
@@ -17,15 +17,26 @@ using OrganisationRegistry.Infrastructure.Authorization.Restrictions;
 /// </summary>
 public class BodyPermissions
 {
+    /// <summary>Whether the caller may edit this body. Requires <see cref="Permission.CanManageBodies"/> for this body.</summary>
     public bool CanEdit { get; }
+
+    /// <summary>Whether the caller may delete this body. Evaluated with the same permission as <see cref="CanEdit"/>.</summary>
     public bool CanDelete { get; }
+    /// <summary>Whether the caller may manage the contacts of this body. Requires <see cref="Permission.BodiesCanManageContacts"/> for this body.</summary>
     public bool CanManageContacts { get; }
+    /// <summary>Whether the caller may manage the seats of this body. Requires <see cref="Permission.BodiesCanManageSeats"/> for this body.</summary>
     public bool CanManageSeats { get; }
+    /// <summary>Whether the caller may manage the mandates of this body. Requires <see cref="Permission.BodiesCanManageMandates"/> for this body.</summary>
     public bool CanManageMandates { get; }
+    /// <summary>Whether the caller may manage the lifecycle phases of this body. Requires <see cref="Permission.BodiesCanManageLifecycles"/> for this body.</summary>
     public bool CanManageLifecycle { get; }
+    /// <summary>Whether the caller may manage the linked organisations of this body. Requires <see cref="Permission.BodiesCanManageOrganisations"/> for this body.</summary>
     public bool CanManageOrganisations { get; }
+    /// <summary>Whether the caller may manage the formal frameworks (toepassingsgebieden) of this body. Requires <see cref="Permission.BodiesCanManageFormalFrameworks"/> for this body.</summary>
     public bool CanManageFormalFrameworks { get; }
+    /// <summary>Whether the caller may manage the MEP data of this body. Requires <see cref="Permission.BodiesCanManageMep"/> for this body.</summary>
     public bool CanManageMep { get; }
+    /// <summary>Whether the caller may manage the classifications of this body. Requires <see cref="Permission.BodiesCanManageClassifications"/> for this body.</summary>
     public bool CanManageClassifications { get; }
 
     private BodyPermissions(

@@ -8,6 +8,7 @@ namespace OrganisationRegistry.Api.Backoffice.Parameters;
 /// </summary>
 public class ResourceSelectPermissions
 {
+    /// <summary>Whether the caller may select this reference-data value in a create or update request.</summary>
     public bool CanSelect { get; }
 
     public ResourceSelectPermissions(bool canSelect)

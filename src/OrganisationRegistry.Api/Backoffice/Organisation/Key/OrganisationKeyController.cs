@@ -30,7 +30,7 @@ public class OrganisationKeyController : OrganisationRegistryController
     /// <summary>Vraag een lijst van sleutels voor een organisatie op.</summary>
     /// <response code="200">Een lijst van sleutels.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationKeyListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationKeyListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationKeyListExamples))]
     [OrganisationRegistryAuthorize]
     [AllowAnonymous]

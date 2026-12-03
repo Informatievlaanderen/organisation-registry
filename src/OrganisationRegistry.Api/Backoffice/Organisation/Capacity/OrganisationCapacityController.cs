@@ -31,7 +31,7 @@ public class OrganisationCapacityController : OrganisationRegistryController
     /// <summary>Vraag een lijst van hoedanigheden voor een organisatie op.</summary>
     /// <response code="200">Een lijst van hoedanigheden voor een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationCapacityListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationCapacityListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationCapacityListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get(

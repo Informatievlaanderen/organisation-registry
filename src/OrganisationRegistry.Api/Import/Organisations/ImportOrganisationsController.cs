@@ -23,7 +23,12 @@ using Validation;
 [FeatureGate(FeatureFlags.ImportApi)]
 public class ImportOrganisationsController : OrganisationRegistryController
 {
+    /// <summary>Importeer organisaties via een bulkbestand.</summary>
+    /// <response code="202">Als het bestand aanvaard is. De response bevat de id van de importtaak; de status ervan is op te vragen via <c>GET /v1/imports</c>.</response>
+    /// <response code="400">Als het bestand geen geldige headers of data bevat.</response>
     [HttpPost("organisation-creations")]
+    [ProducesResponseType(StatusCodes.Status202Accepted)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ImportOrganisationCreations(
         [FromServices] OrganisationRegistryContext context,
         [FromServices] ISecurityService securityService,
@@ -62,7 +67,12 @@ public class ImportOrganisationsController : OrganisationRegistryController
             });
     }
 
+    /// <summary>Beëindig organisaties via een bulkbestand.</summary>
+    /// <response code="202">Als het bestand aanvaard is. De response bevat de id van de importtaak; de status ervan is op te vragen via <c>GET /v1/imports</c>.</response>
+    /// <response code="400">Als het bestand geen geldige headers of data bevat.</response>
     [HttpPost("organisation-terminations")]
+    [ProducesResponseType(StatusCodes.Status202Accepted)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ImportOrganisationTerminations(
         [FromServices] OrganisationRegistryContext context,
         [FromServices] ISecurityService securityService,
@@ -126,7 +136,12 @@ public class ImportOrganisationsController : OrganisationRegistryController
         return Ok(response);
     }
 
+    /// <summary>Vraag het resultaatbestand van een import op.</summary>
+    /// <response code="200">Het resultaatbestand van de import, als CSV.</response>
+    /// <response code="404">Als de import niet bestaat of nog niet verwerkt is.</response>
     [HttpGet("{id:guid}/content")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetImportFile(
         [FromServices] OrganisationRegistryContext context,
         [FromRoute] Guid id

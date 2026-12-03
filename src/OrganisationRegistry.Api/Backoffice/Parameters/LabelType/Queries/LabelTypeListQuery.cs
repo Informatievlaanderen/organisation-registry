@@ -75,6 +75,7 @@ public class LabelTypeListItemResult
 
     public string Name { get; }
 
+    /// <summary>Legacy flag, always equal to <c>permissions.canSelect</c>. Use <c>permissions</c> instead.</summary>
     public bool UserPermitted { get; }
 
     public ResourceSelectPermissions Permissions { get; }

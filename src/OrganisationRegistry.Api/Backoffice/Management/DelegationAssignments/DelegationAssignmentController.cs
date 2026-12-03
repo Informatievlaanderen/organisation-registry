@@ -28,9 +28,11 @@ public class DelegationAssignmentController : OrganisationRegistryController
 {
     /// <summary>Vraag een lijst van delegatieopdrachten op.</summary>
     /// <response code="200">Een lijst van delegatieopdrachten.</response>
+    /// <response code="404">Als de delegatie niet gevonden kan worden.</response>
     [HttpGet("{delegationId}/assignments")]
     [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.DelegationsRead])]
     [ProducesResponseType(typeof(List<DelegationAssignmentListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(DelegationAssignmentListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid delegationId)

@@ -97,6 +97,8 @@ public class SearchController : OrganisationRegistryController
     /// <param name="scroll">Maak gebruik van de scrolling functionaliteit.</param>
     [HttpGet("{indexName}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetApiSearch(
         string indexName,
         [FromServices] Elastic elastic,
@@ -146,6 +148,8 @@ public class SearchController : OrganisationRegistryController
     /// <param name="scroll">Maak gebruik van de scrolling functionaliteit.</param>
     [HttpGet("box/{indexName}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetSearch(
         string indexName,
         [FromServices] Elastic elastic,
@@ -283,6 +287,8 @@ public class SearchController : OrganisationRegistryController
     [OrganisationRegistryAuthorize]
     [AllowAnonymous]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> PostApiSearch(
         string indexName,
         [FromServices] Elastic elastic,
@@ -330,6 +336,8 @@ public class SearchController : OrganisationRegistryController
     /// <param name="id">Elasticsearch scroll id.</param>
     [HttpGet("{indexName}/scroll")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ScrollApiSearch(
         string indexName,
         [FromServices] Elastic elastic,

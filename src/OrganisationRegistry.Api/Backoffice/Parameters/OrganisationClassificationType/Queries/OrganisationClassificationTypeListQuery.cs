@@ -84,6 +84,7 @@ public class OrganisationClassificationTypeListItemResult
 
     public Guid Id { get; set; }
     public string Name { get; set; }
+    /// <summary>Legacy flag: false only for the KBO legal-form classification type, which cannot be selected manually. Unlike <c>permissions.canSelect</c> it ignores the caller's rights; use <c>permissions</c> instead.</summary>
     public bool UserPermitted { get; set; }
     public ResourceSelectPermissions Permissions { get; set; }
 }

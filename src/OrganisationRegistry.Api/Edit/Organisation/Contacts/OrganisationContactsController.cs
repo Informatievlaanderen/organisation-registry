@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Infrastructure;
 using Infrastructure.Security;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.FeatureManagement.Mvc;
 using OrganisationRegistry.Api.Infrastructure.Security;
@@ -29,7 +30,12 @@ public class OrganisationContactsController : EditApiController
     {
     }
 
+    /// <summary>Voeg een contactgegeven toe aan een organisatie.</summary>
+    /// <response code="201">Als het contactgegeven aangemaakt is.</response>
+    /// <response code="400">Als het verzoek ongeldige data bevat.</response>
     [HttpPost]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Post([FromRoute] Guid organisationId, [FromBody] AddOrganisationContactRequest message)
     {
         if (!TryValidateModel(message))
@@ -44,7 +50,12 @@ public class OrganisationContactsController : EditApiController
             new { id = command.OrganisationContactId });
     }
 
+    /// <summary>Pas een contactgegeven van een organisatie aan.</summary>
+    /// <response code="200">Als het contactgegeven aangepast is.</response>
+    /// <response code="400">Als het verzoek ongeldige data bevat.</response>
     [HttpPut("{organisationContactId}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Put([FromRoute] Guid organisationId, [FromRoute] Guid organisationContactId, [FromBody] UpdateOrganisationContactRequest message)
     {
         if (!TryValidateModel(message))

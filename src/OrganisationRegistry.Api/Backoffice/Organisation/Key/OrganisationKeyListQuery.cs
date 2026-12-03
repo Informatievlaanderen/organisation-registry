@@ -19,9 +19,11 @@ public class OrganisationKeyListQueryResult
     public DateTime? ValidTo { get; }
     public bool IsActive { get; }
 
+    /// <summary>Obsolete: always equal to <c>permissions.canEdit</c>. Use <c>permissions</c> instead.</summary>
     [Obsolete("Use Permissions.CanEdit instead.")]
     public bool IsEditable { get; }
 
+    /// <summary>Obsolete: always equal to <c>permissions.canEdit</c>. Use <c>permissions</c> instead.</summary>
     [Obsolete("Use Permissions.CanEdit instead.")]
     public bool CanEdit { get; }
 

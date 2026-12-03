@@ -54,7 +54,8 @@ public class OrganisationsController : EditApiController
     /// <param name="ovoNumberGenerator"></param>
     /// <param name="kboNumber">Kbonummer van de organisatie.</param>
     /// <returns>Het ovonummer van de organisatie.</returns>
-    /// <response code="201">Als het verzoek aanvaard is.</response>
+    /// <response code="200">Als er reeds een organisatie met dit kbonummer bestaat. Het bestaande ovonummer wordt teruggegeven.</response>
+    /// <response code="201">Als er een nieuwe organisatie is aangemaakt. Het nieuwe ovonummer wordt teruggegeven.</response>
     /// <response code="400">Als het verzoek ongeldige data bevat.</response>
     /// <response code="500">Als er een interne fout is opgetreden.</response>
     [HttpPut("kbo/{kboNumber}")]

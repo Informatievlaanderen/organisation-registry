@@ -44,7 +44,7 @@ public class FormalFrameworkController : OrganisationRegistryController
     /// <response code="200">Een lijst van toepassingsgebieden.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(FormalFrameworkListExamples))]
-    [ProducesResponseType(typeof(List<FormalFrameworkListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<FormalFrameworkListQueryResult>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get(
         [FromServices] OrganisationRegistryContext context,
@@ -70,7 +70,7 @@ public class FormalFrameworkController : OrganisationRegistryController
     /// <response code="200">Een lijst van toepassingsgebieden voor het vademecumrapport.</response>
     [HttpGet("vademecum")]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(FormalFrameworkListExamples))]
-    [ProducesResponseType(typeof(List<FormalFrameworkListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<FormalFrameworkListQueryResult>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetVademecumFormalFrameworks(
         [FromServices] OrganisationRegistryContext context,
         [FromServices] IMemoryCaches memoryCaches,

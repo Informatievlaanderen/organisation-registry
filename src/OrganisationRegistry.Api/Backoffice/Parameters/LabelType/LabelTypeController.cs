@@ -35,7 +35,7 @@ public class LabelTypeController : OrganisationRegistryController
     /// <response code="200">Een lijst van benamingstypes.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(LabelTypeListExamples))]
-    [ProducesResponseType(typeof(List<LabelTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<LabelTypeListItemResult>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get(
         [FromServices] OrganisationRegistryContext context,

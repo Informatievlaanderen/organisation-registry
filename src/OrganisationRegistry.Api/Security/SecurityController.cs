@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Duende.IdentityModel.Client;
 using Infrastructure;
 using Infrastructure.Security;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -69,7 +70,11 @@ public class SecurityController : OrganisationRegistryController
     public async Task<IActionResult> Info()
         => await OkAsync(new OidcClientConfiguration(_openIdConnectConfiguration));
 
+    /// <response code="200">Als de autorisatiecode succesvol omgewisseld is voor een token.</response>
+    /// <response code="400">Als de autorisatiecode of de PKCE code verifier ontbreekt, of de identity provider de omwisseling weigert.</response>
     [HttpGet("exchange")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ExchangeCode(
         [FromServices] IHttpClientFactory httpClientFactory,
         [FromServices] ISecurityService securityService,
