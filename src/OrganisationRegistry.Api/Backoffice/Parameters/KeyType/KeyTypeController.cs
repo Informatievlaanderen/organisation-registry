@@ -34,7 +34,7 @@ public class KeyTypeController : OrganisationRegistryController
     /// <response code="200">Een lijst van sleuteltypes.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(KeyTypeListExamples))]
-    [ProducesResponseType(typeof(List<KeyTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<KeyTypeListItemResult>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get(
         [FromServices] OrganisationRegistryContext context,

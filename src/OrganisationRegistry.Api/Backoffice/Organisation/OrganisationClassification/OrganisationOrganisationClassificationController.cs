@@ -29,7 +29,7 @@ public class OrganisationOrganisationClassificationController : OrganisationRegi
     /// <summary>Vraag een lijst van classificaties voor een organisatie op.</summary>
     /// <response code="200">Een lijst van classificaties voor een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationOrganisationClassificationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationOrganisationClassificationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationOrganisationClassificationListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get(

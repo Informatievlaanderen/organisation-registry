@@ -27,7 +27,7 @@ public class OrganisationFormalFrameworkController : OrganisationRegistryControl
     /// <summary>Vraag een lijst van toepassingsgebieden voor een organisatie op.</summary>
     /// <response code="200">Een lijst van toepassingsgebieden voor een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationFormalFrameworkListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationFormalFrameworkListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationFormalFrameworkListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get(

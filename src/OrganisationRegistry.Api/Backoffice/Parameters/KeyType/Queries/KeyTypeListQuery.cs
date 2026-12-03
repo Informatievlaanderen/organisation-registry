@@ -89,6 +89,7 @@ public class KeyTypeListItemResult
     public Guid Id { get; set; }
     public string Name { get; set; }
     public bool IsRemoved { get; set; }
+    /// <summary>Legacy flag, always equal to <c>permissions.canSelect</c>. Use <c>permissions</c> instead.</summary>
     public bool UserPermitted { get; set; }
     public ResourceSelectPermissions Permissions { get; set; }
 }

@@ -6,8 +6,8 @@ using OrganisationRegistry.Infrastructure.Authorization;
 using OrganisationRegistry.Infrastructure.Authorization.Restrictions;
 
 /// <summary>
-/// Per-organisation capability summary for the current caller, returned on
-/// organisation list items so the UI can gate tabs and actions without
+/// Per-organisation capability summary for the current caller, returned in the <c>permissions</c> property of the
+/// organisation detail response so the UI can gate tabs and actions without
 /// re-deriving authorization.
 ///
 /// Each feature flag answers "may this user manage <em>at least</em> this feature
@@ -40,11 +40,17 @@ public class OrganisationPermissions
     /// this permission.
     /// </summary>
     public bool CanDelete { get; }
+    /// <summary>Whether the caller may manage the child organisations of this organisation. Requires <see cref="Permission.CanManageChildren"/>. Also depends on whether the organisation is under Vlimpers management.</summary>
     public bool CanManageChildren { get; }
+    /// <summary>Whether the caller may manage the contacts of this organisation. Requires <see cref="Permission.CanManageContacts"/>.</summary>
     public bool CanManageContacts { get; }
+    /// <summary>Whether the caller may manage the locations of this organisation. Requires <see cref="Permission.CanManageLocations"/>.</summary>
     public bool CanManageLocations { get; }
+    /// <summary>Whether the caller may manage the buildings of this organisation. Requires <see cref="Permission.CanManageBuildings"/>.</summary>
     public bool CanManageBuildings { get; }
+    /// <summary>Whether the caller may manage the functions of this organisation. Requires <see cref="Permission.CanManageFunctions"/>.</summary>
     public bool CanManageFunctions { get; }
+    /// <summary>Whether the caller may manage the capacities (hoedanigheden) of this organisation. Requires <see cref="Permission.CanManageCapacities"/>. True when the caller may manage at least some capacities; individual rows are checked through their own <c>permissions</c>.</summary>
     public bool CanManageCapacities { get; }
 
     /// <summary>
@@ -64,13 +70,21 @@ public class OrganisationPermissions
     /// (e.g. <see cref="Role.VoMedewerker"/>).
     /// </summary>
     public bool CanViewCapacities { get; }
+    /// <summary>Whether the caller may manage the classifications of this organisation. Requires <see cref="Permission.CanManageOrganisationClassifications"/>. True when the caller may manage at least some classification types; individual rows are checked through their own <c>permissions</c>.</summary>
     public bool CanManageClassifications { get; }
+    /// <summary>Whether the caller may manage the formal frameworks (toepassingsgebieden) of this organisation. Requires <see cref="Permission.CanManageFormalFrameworks"/>. True when the caller may manage at least some formal frameworks; individual rows are checked through their own <c>permissions</c>.</summary>
     public bool CanManageFormalFrameworks { get; }
+    /// <summary>Whether the caller may manage the keys (sleutels) of this organisation. Requires <see cref="Permission.CanManageKeys"/>. True when the caller may manage at least some key types; individual rows are checked through their own <c>permissions</c>.</summary>
     public bool CanManageKeys { get; }
+    /// <summary>Whether the caller may manage the relations of this organisation. Requires <see cref="Permission.CanManageRelations"/>.</summary>
     public bool CanManageRelations { get; }
+    /// <summary>Whether the caller may manage the labels (benamingen) of this organisation. Requires <see cref="Permission.CanManageLabels"/>. True when the caller may manage at least some label types; individual rows are checked through their own <c>permissions</c>.</summary>
     public bool CanManageLabels { get; }
+    /// <summary>Whether the caller may manage the regulations of this organisation. Requires <see cref="Permission.CanManageRegulations"/>. Not scoped to this organisation.</summary>
     public bool CanManageRegulations { get; }
+    /// <summary>Whether the caller may manage the the KBO link of this organisation. Requires <see cref="Permission.CanManageKbo"/>. Not scoped to this organisation.</summary>
     public bool CanManageKbo { get; }
+    /// <summary>Whether the caller may manage the the Vlimpers link of this organisation. Requires <see cref="Permission.CanManageVlimpers"/>. Not scoped to this organisation.</summary>
     public bool CanManageVlimpers { get; }
 
     /// <summary>

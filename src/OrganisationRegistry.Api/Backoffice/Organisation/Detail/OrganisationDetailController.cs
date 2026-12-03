@@ -22,7 +22,7 @@ public class OrganisationDetailController : OrganisationRegistryController
     /// <response code="200">Als de organisatie gevonden is.</response>
     /// <response code="404">Als de organisatie niet gevonden kan worden.</response>
     [HttpGet("{id:guid}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetById([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id,
         [FromServices] ISecurityService securityService,
@@ -42,7 +42,7 @@ public class OrganisationDetailController : OrganisationRegistryController
     /// <response code="200">Als de organisatie gevonden is.</response>
     /// <response code="404">Als de organisatie niet gevonden kan worden.</response>
     [HttpGet("{ovoNumber}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetByOvoNumber([FromServices] OrganisationRegistryContext context, [FromRoute] string ovoNumber,
         [FromServices] ISecurityService securityService,

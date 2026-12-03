@@ -70,16 +70,17 @@ public class BuildingListExamples : IExamplesProvider<List<BuildingListItem>>
         };
 }
 
-public class CapacityListExamples : IExamplesProvider<List<CapacityListItem>>
+public class CapacityListExamples : IExamplesProvider<List<CapacityListItemExample>>
 {
-    public List<CapacityListItem> GetExamples() =>
+    public List<CapacityListItemExample> GetExamples() =>
         new()
         {
-            new CapacityListItem
+            new CapacityListItemExample
             {
                 Id = new Guid("44444444-0000-0000-0000-000000000001"),
                 Name = "Naam hoedanigheid",
                 IsRemoved = false,
+                Permissions = new ResourceSelectPermissionsExample { CanSelect = true },
             },
         };
 }
@@ -99,18 +100,18 @@ public class ContactTypeListExamples : IExamplesProvider<List<ContactTypeListIte
         };
 }
 
-public class FormalFrameworkListExamples : IExamplesProvider<List<FormalFrameworkListItem>>
+public class FormalFrameworkListExamples : IExamplesProvider<List<FormalFrameworkListItemExample>>
 {
-    public List<FormalFrameworkListItem> GetExamples() =>
+    public List<FormalFrameworkListItemExample> GetExamples() =>
         new()
         {
-            new FormalFrameworkListItem
+            new FormalFrameworkListItemExample
             {
                 Id = new Guid("66666666-0000-0000-0000-000000000001"),
-                Name = "Naam toepassingsgebied",
                 Code = "Code toepassingsgebied",
-                FormalFrameworkCategoryId = new Guid("66666666-0000-0000-0000-000000000002"),
                 FormalFrameworkCategoryName = "Naam toepassingsgebiedcategorie",
+                Name = "Naam toepassingsgebied",
+                Permissions = new ResourceSelectPermissionsExample { CanSelect = true },
             },
         };
 }
@@ -141,29 +142,33 @@ public class FunctionTypeListExamples : IExamplesProvider<List<FunctionTypeListI
         };
 }
 
-public class KeyTypeListExamples : IExamplesProvider<List<KeyTypeListItem>>
+public class KeyTypeListExamples : IExamplesProvider<List<KeyTypeListItemExample>>
 {
-    public List<KeyTypeListItem> GetExamples() =>
+    public List<KeyTypeListItemExample> GetExamples() =>
         new()
         {
-            new KeyTypeListItem
+            new KeyTypeListItemExample
             {
                 Id = new Guid("99999999-0000-0000-0000-000000000001"),
                 Name = "Naam sleuteltype",
                 IsRemoved = false,
+                UserPermitted = true,
+                Permissions = new ResourceSelectPermissionsExample { CanSelect = true },
             },
         };
 }
 
-public class LabelTypeListExamples : IExamplesProvider<List<LabelTypeListItem>>
+public class LabelTypeListExamples : IExamplesProvider<List<LabelTypeListItemExample>>
 {
-    public List<LabelTypeListItem> GetExamples() =>
+    public List<LabelTypeListItemExample> GetExamples() =>
         new()
         {
-            new LabelTypeListItem
+            new LabelTypeListItemExample
             {
                 Id = new Guid("aaaaaaaa-0000-0000-0000-000000000001"),
                 Name = "Naam benamingstype",
+                UserPermitted = true,
+                Permissions = new ResourceSelectPermissionsExample { CanSelect = true },
             },
         };
 }
@@ -246,16 +251,17 @@ public class OrganisationClassificationListExamples : IExamplesProvider<List<Org
         };
 }
 
-public class OrganisationClassificationTypeListExamples : IExamplesProvider<List<OrganisationClassificationTypeListItem>>
+public class OrganisationClassificationTypeListExamples : IExamplesProvider<List<OrganisationClassificationTypeListItemExample>>
 {
-    public List<OrganisationClassificationTypeListItem> GetExamples() =>
+    public List<OrganisationClassificationTypeListItemExample> GetExamples() =>
         new()
         {
-            new OrganisationClassificationTypeListItem
+            new OrganisationClassificationTypeListItemExample
             {
                 Id = new Guid("11111111-1111-0000-0000-000000000001"),
                 Name = "Naam organisatieclassificatietype",
-                AllowDifferentClassificationsToOverlap = false,
+                UserPermitted = true,
+                Permissions = new ResourceSelectPermissionsExample { CanSelect = true },
             },
         };
 }

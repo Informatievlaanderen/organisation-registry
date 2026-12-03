@@ -36,6 +36,7 @@ public class KboController : OrganisationRegistryController
     /// <response code="404">Als het KBO-nummer niet bestaat.</response>
     [HttpGet("{kboNumberInput}")]
     [OrganisationRegistryAuthorize]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get(
         [FromServices] Func<Owned<OrganisationRegistryContext>> contextFactory,

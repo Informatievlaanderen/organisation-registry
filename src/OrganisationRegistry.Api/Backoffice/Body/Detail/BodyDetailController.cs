@@ -20,7 +20,7 @@ public class BodyDetailController : OrganisationRegistryController
     /// <response code="200">Als het orgaan gevonden is.</response>
     /// <response code="404">Als het orgaan niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BodyResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromServices] ISecurityService securityService, [FromRoute] Guid id)
     {

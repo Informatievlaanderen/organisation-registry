@@ -18,7 +18,10 @@ namespace OrganisationRegistry.Api.Backoffice.Organisation;
 /// </summary>
 public class ResourceEditAndDeletePermissions
 {
+    /// <summary>Whether the caller may edit this row through the corresponding PUT endpoint.</summary>
     public bool CanEdit { get; }
+
+    /// <summary>Whether the caller may delete this row through the corresponding DELETE endpoint. Always equal to <see cref="CanEdit"/>.</summary>
     public bool CanDelete { get; }
 
     public ResourceEditAndDeletePermissions(bool canEdit)

@@ -254,7 +254,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van organisatie classificatie types.</response>
     [HttpGet("organisationclassificationtypes")]
-    [ProducesResponseType(typeof(List<OrganisationClassificationTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationClassificationTypeListItemResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationClassificationTypeListExamples))]
     public async Task<IActionResult> GetOrganisationClassificationTypes(
         [FromServices] OrganisationRegistryContext context,
@@ -396,7 +396,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van benaming types.</response>
     [HttpGet("labeltypes")]
-    [ProducesResponseType(typeof(List<LabelTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<LabelTypeListItemResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(LabelTypeListExamples))]
     public async Task<IActionResult> GetLabelTypes(
         [FromServices] OrganisationRegistryContext context,
@@ -421,7 +421,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van informatiesystemen.</response>
     [HttpGet("keytypes")]
-    [ProducesResponseType(typeof(List<KeyTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<KeyTypeListItemResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(KeyTypeListExamples))]
     public async Task<IActionResult> GetKeyTypes(
         [FromServices] OrganisationRegistryContext context)
@@ -493,7 +493,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van toepassingsgebieden.</response>
     [HttpGet("formalframeworks")]
-    [ProducesResponseType(typeof(List<FormalFrameworkListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<FormalFrameworkListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(FormalFrameworkListExamples))]
     public async Task<IActionResult> GetFormalFrameworks([FromServices] OrganisationRegistryContext context)
     {
@@ -539,7 +539,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van hoedanigheden.</response>
     [HttpGet("capacities")]
-    [ProducesResponseType(typeof(List<CapacityListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<CapacityListItemResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(CapacityListExamples))]
     public async Task<IActionResult> GetCapacities([FromServices] OrganisationRegistryContext context)
     {

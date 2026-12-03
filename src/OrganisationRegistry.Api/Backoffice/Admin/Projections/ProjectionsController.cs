@@ -63,9 +63,11 @@ public class ProjectionsController : OrganisationRegistryController
             .ToListAsync());
 
     /// <summary>Vraag een projectiestatus op basis van het id op.</summary>
-    /// <response code="200">Een lijst van projectiestatussen.</response>
+    /// <response code="200">Als de projectiestatus gevonden is.</response>
+    /// <response code="404">Als de projectiestatus niet gevonden kan worden.</response>
     [HttpGet("states/{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, Guid id)
     {
         var state = await context.ProjectionStates
@@ -88,9 +90,11 @@ public class ProjectionsController : OrganisationRegistryController
 
     /// <summary>Pas een projectiestatus aan.</summary>
     /// <response code="200">Als de projectiestatus succesvol aangepast is.</response>
+    /// <response code="404">Als de projectiestatus niet gevonden kan worden.</response>
     [HttpPut("states/{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Put([FromServices] OrganisationRegistryContext context, Guid id, [FromBody] UpdateProjectionStateRequest message)
     {
         var state = await context.ProjectionStates

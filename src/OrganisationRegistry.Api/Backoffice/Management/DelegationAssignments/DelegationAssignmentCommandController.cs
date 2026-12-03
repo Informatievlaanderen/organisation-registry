@@ -27,10 +27,12 @@ public class DelegationAssignmentCommandController : OrganisationRegistryCommand
     /// <summary>Voeg een toewijzing toe aan een delegatie.</summary>
     /// <response code="201">Als de toewijzing succesvol aangemaakt is.</response>
     /// <response code="400">Als de validatie voor de toewijzing mislukt is.</response>
+    /// <response code="404">Als de delegatie niet gevonden kan worden.</response>
     [HttpPost("{delegationId}/assignments")]
     [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.DelegationsCreate])]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Post(
         [FromServices] OrganisationRegistryContext context,
         [FromRoute] Guid delegationId,
@@ -55,10 +57,12 @@ public class DelegationAssignmentCommandController : OrganisationRegistryCommand
     /// <summary>Pas een toewijzing aan.</summary>
     /// <response code="200">Als de toewijzing succesvol aangepast is.</response>
     /// <response code="400">Als de validatie voor de toewijzing mislukt is.</response>
+    /// <response code="404">Als de delegatie niet gevonden kan worden.</response>
     [HttpPut("{delegationId}/assignments/{id}")]
     [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.DelegationsWrite])]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Put(
         [FromServices] OrganisationRegistryContext context,
         [FromRoute] Guid delegationId,
@@ -84,10 +88,12 @@ public class DelegationAssignmentCommandController : OrganisationRegistryCommand
     /// <summary>Verwijder een toewijzing.</summary>
     /// <response code="200">Als de toewijzing succesvol verwijderd is.</response>
     /// <response code="400">Als de validatie voor de toewijzing mislukt is.</response>
+    /// <response code="404">Als de delegatie niet gevonden kan worden.</response>
     [HttpDelete("{delegationId}/assignments/{delegationAssignmentId}/{bodyId}/{bodySeatId}")]
     [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.DelegationsDelete])]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(
         [FromServices] OrganisationRegistryContext context,
         [FromRoute] Guid delegationId,

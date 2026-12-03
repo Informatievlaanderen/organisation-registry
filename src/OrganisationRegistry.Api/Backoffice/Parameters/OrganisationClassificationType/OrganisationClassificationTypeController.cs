@@ -35,7 +35,7 @@ public class OrganisationClassificationTypeController : OrganisationRegistryCont
     /// <response code="200">Een lijst van organisatieclassificatietypes.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationClassificationTypeListExamples))]
-    [ProducesResponseType(typeof(List<OrganisationClassificationTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationClassificationTypeListItemResult>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get(
         [FromServices] OrganisationRegistryContext context,

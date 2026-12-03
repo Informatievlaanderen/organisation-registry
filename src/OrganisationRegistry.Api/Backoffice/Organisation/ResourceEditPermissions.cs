@@ -12,6 +12,7 @@ namespace OrganisationRegistry.Api.Backoffice.Organisation;
 /// </summary>
 public class ResourceEditPermissions
 {
+    /// <summary>Whether the caller may edit this row through the corresponding PUT endpoint.</summary>
     public bool CanEdit { get; }
 
     public ResourceEditPermissions(bool canEdit)

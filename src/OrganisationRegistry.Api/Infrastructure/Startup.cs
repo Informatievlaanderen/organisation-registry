@@ -486,9 +486,11 @@ public class Startup
         "Ze zijn uitsluitend bedoeld voor gebruik door de beheerinterface en vereisen authenticatie via **ACM/IDM**.\n\n" +
         "---\n\n" +
         "### Authenticatie\n\n" +
-        "Alle Scherm API-endpoints vereisen een geldig **Bearer-token** van ACM/IDM. " +
+        "Beschermde Scherm API-endpoints vereisen een geldig **Bearer-token** van ACM/IDM. " +
         "Voeg het token toe als HTTP-header:\n\n" +
         "```\nAuthorization: Bearer <token>\n```\n\n" +
+        "Endpoints die `401` en `403` documenteren zijn beschermd. Alle andere endpoints, zoals de organisatie- en orgaandetails " +
+        "en de parameterlijsten, zijn anoniem bereikbaar. Voor een niet-aangemelde gebruiker zijn alle `permissions`-velden in de response `false`.\n\n" +
         "---\n\n" +
         "### Paginering\n\n" +
         "Lijstendpoints ondersteunen paginering via de `x-pagination` request-header.\n\n" +
@@ -517,6 +519,8 @@ public class Startup
         "|---|---|\n" +
         "| `200 OK` | Verzoek geslaagd |\n" +
         "| `400 Bad Request` | Ongeldige invoer of validatiefout |\n" +
+        "| `401 Unauthorized` | Er is geen geldig Bearer-token meegegeven |\n" +
+        "| `403 Forbidden` | Geldig token, maar de gebruiker heeft niet de vereiste permissie voor dit endpoint |\n" +
         "| `404 Not Found` | Resource bestaat niet |\n" +
         "| `500 Internal Server Error` | Onverwachte fout aan serverzijde |\n";
 

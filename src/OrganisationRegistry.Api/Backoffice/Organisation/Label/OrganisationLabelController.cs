@@ -31,7 +31,7 @@ public class OrganisationLabelController : OrganisationRegistryController
     /// <summary>Vraag een lijst van labels voor een organisatie op.</summary>
     /// <response code="200">Een lijst van benamingen.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationLabelListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationLabelListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationLabelListExamples))]
     [OrganisationRegistryAuthorize]
     [AllowAnonymous]

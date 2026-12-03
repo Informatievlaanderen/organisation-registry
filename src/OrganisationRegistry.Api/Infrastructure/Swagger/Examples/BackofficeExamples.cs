@@ -39,23 +39,21 @@ using Swashbuckle.AspNetCore.Filters;
 // Organisaties
 // ──────────────────────────────────────────────────────────────────────────────
 
-public class OrganisationListExamples : IExamplesProvider<List<OrganisationListItem>>
+public class OrganisationListExamples : IExamplesProvider<List<OrganisationListItemExample>>
 {
-    public List<OrganisationListItem> GetExamples() =>
+    public List<OrganisationListItemExample> GetExamples() =>
         new()
         {
-            new OrganisationListItem
+            new OrganisationListItemExample
             {
-                Id = 1,
-                OrganisationId = new Guid("aaaaaaaa-0001-0000-0000-000000000001"),
+                Id = new Guid("aaaaaaaa-0001-0000-0000-000000000001"),
                 OvoNumber = "OVO000001",
                 Name = "Naam organisatie",
                 ShortName = "Afkorting organisatie",
+                ParentOrganisationOvoNumber = "OVO000002",
                 ParentOrganisation = "Naam bovenliggende organisatie",
                 ParentOrganisationId = new Guid("aaaaaaaa-0001-0000-0000-000000000002"),
-                ParentOrganisationOvoNumber = "OVO000002",
-                ValidFrom = new DateTime(2020, 1, 1),
-                ValidTo = null,
+                CanSelect = true,
             },
         };
 }
@@ -115,28 +113,23 @@ public class OrganisationBuildingListExamples : IExamplesProvider<List<Organisat
         };
 }
 
-public class OrganisationCapacityListExamples : IExamplesProvider<List<OrganisationCapacityListItem>>
+public class OrganisationCapacityListExamples : IExamplesProvider<List<OrganisationCapacityItemExample>>
 {
-    public List<OrganisationCapacityListItem> GetExamples() =>
+    public List<OrganisationCapacityItemExample> GetExamples() =>
         new()
         {
-            new OrganisationCapacityListItem
+            new OrganisationCapacityItemExample
             {
                 OrganisationCapacityId = new Guid("aaaaaaaa-0005-0000-0000-000000000001"),
-                OrganisationId = new Guid("aaaaaaaa-0005-0000-0000-000000000002"),
-                CapacityId = new Guid("aaaaaaaa-0005-0000-0000-000000000003"),
                 CapacityName = "Naam hoedanigheid",
+                FunctionName = "Naam functie",
                 PersonId = new Guid("aaaaaaaa-0005-0000-0000-000000000004"),
                 PersonName = "Naam persoon",
-                FunctionId = new Guid("aaaaaaaa-0005-0000-0000-000000000005"),
-                FunctionName = "Naam functie",
-                LocationId = new Guid("aaaaaaaa-0005-0000-0000-000000000006"),
-                LocationName = "Naam locatie",
-                ContactsJson = null,
                 ValidFrom = new DateTime(2020, 1, 1),
                 ValidTo = null,
                 IsActive = true,
-                ScheduledForRemoval = false,
+                IsEditable = true,
+                Permissions = new ResourceEditAndDeletePermissionsExample { CanEdit = true, CanDelete = true },
             },
         };
 }
@@ -179,21 +172,23 @@ public class OrganisationContactListExamples : IExamplesProvider<List<Organisati
         };
 }
 
-public class OrganisationFormalFrameworkListExamples : IExamplesProvider<List<OrganisationFormalFrameworkListItem>>
+public class OrganisationFormalFrameworkListExamples : IExamplesProvider<List<OrganisationFormalFrameworkItemExample>>
 {
-    public List<OrganisationFormalFrameworkListItem> GetExamples() =>
+    public List<OrganisationFormalFrameworkItemExample> GetExamples() =>
         new()
         {
-            new OrganisationFormalFrameworkListItem
+            new OrganisationFormalFrameworkItemExample
             {
                 OrganisationFormalFrameworkId = new Guid("aaaaaaaa-0008-0000-0000-000000000001"),
-                OrganisationId = new Guid("aaaaaaaa-0008-0000-0000-000000000002"),
                 FormalFrameworkId = new Guid("aaaaaaaa-0008-0000-0000-000000000003"),
                 FormalFrameworkName = "Naam toepassingsgebied",
                 ParentOrganisationId = new Guid("aaaaaaaa-0008-0000-0000-000000000004"),
                 ParentOrganisationName = "Naam bovenliggende organisatie",
                 ValidFrom = new DateTime(2020, 1, 1),
                 ValidTo = null,
+                IsActive = true,
+                IsEditable = true,
+                Permissions = new ResourceEditAndDeletePermissionsExample { CanEdit = true, CanDelete = true },
             },
         };
 }
@@ -218,21 +213,22 @@ public class OrganisationFunctionListExamples : IExamplesProvider<List<Organisat
         };
 }
 
-public class OrganisationKeyListExamples : IExamplesProvider<List<OrganisationKeyListItem>>
+public class OrganisationKeyListExamples : IExamplesProvider<List<OrganisationKeyItemExample>>
 {
-    public List<OrganisationKeyListItem> GetExamples() =>
+    public List<OrganisationKeyItemExample> GetExamples() =>
         new()
         {
-            new OrganisationKeyListItem
+            new OrganisationKeyItemExample
             {
                 OrganisationKeyId = new Guid("aaaaaaaa-000a-0000-0000-000000000001"),
-                OrganisationId = new Guid("aaaaaaaa-000a-0000-0000-000000000002"),
-                KeyTypeId = new Guid("aaaaaaaa-000a-0000-0000-000000000003"),
                 KeyTypeName = "Naam sleuteltype",
                 KeyValue = "Sleutelwaarde",
                 ValidFrom = new DateTime(2020, 1, 1),
                 ValidTo = null,
-                ScheduledForRemoval = false,
+                IsActive = true,
+                IsEditable = true,
+                CanEdit = true,
+                Permissions = new ResourceEditPermissionsExample { CanEdit = true },
             },
         };
 }
@@ -256,21 +252,21 @@ public class OrganisationTerminationListExamples : IExamplesProvider<List<Organi
         };
 }
 
-public class OrganisationLabelListExamples : IExamplesProvider<List<OrganisationLabelListItem>>
+public class OrganisationLabelListExamples : IExamplesProvider<List<OrganisationLabelItemExample>>
 {
-    public List<OrganisationLabelListItem> GetExamples() =>
+    public List<OrganisationLabelItemExample> GetExamples() =>
         new()
         {
-            new OrganisationLabelListItem
+            new OrganisationLabelItemExample
             {
                 OrganisationLabelId = new Guid("aaaaaaaa-000c-0000-0000-000000000001"),
-                OrganisationId = new Guid("aaaaaaaa-000c-0000-0000-000000000002"),
-                LabelTypeId = new Guid("aaaaaaaa-000c-0000-0000-000000000003"),
                 LabelTypeName = "Naam benamingstype",
                 LabelValue = "Waarde benaming",
                 ValidFrom = new DateTime(2020, 1, 1),
                 ValidTo = null,
-                Source = null,
+                IsActive = true,
+                IsEditable = true,
+                Permissions = new ResourceEditPermissionsExample { CanEdit = true },
             },
         };
 }
@@ -314,22 +310,21 @@ public class OrganisationOpeningHourListExamples : IExamplesProvider<List<Organi
         };
 }
 
-public class OrganisationOrganisationClassificationListExamples : IExamplesProvider<List<OrganisationOrganisationClassificationListItem>>
+public class OrganisationOrganisationClassificationListExamples : IExamplesProvider<List<OrganisationOrganisationClassificationItemExample>>
 {
-    public List<OrganisationOrganisationClassificationListItem> GetExamples() =>
+    public List<OrganisationOrganisationClassificationItemExample> GetExamples() =>
         new()
         {
-            new OrganisationOrganisationClassificationListItem
+            new OrganisationOrganisationClassificationItemExample
             {
                 OrganisationOrganisationClassificationId = new Guid("aaaaaaaa-000f-0000-0000-000000000001"),
-                OrganisationId = new Guid("aaaaaaaa-000f-0000-0000-000000000002"),
-                OrganisationClassificationTypeId = new Guid("aaaaaaaa-000f-0000-0000-000000000003"),
                 OrganisationClassificationTypeName = "Naam organisatieclassificatietype",
-                OrganisationClassificationId = new Guid("aaaaaaaa-000f-0000-0000-000000000004"),
                 OrganisationClassificationName = "Naam organisatieclassificatie",
                 ValidFrom = new DateTime(2020, 1, 1),
                 ValidTo = null,
-                Source = null,
+                IsActive = true,
+                IsEditable = true,
+                Permissions = new ResourceEditPermissionsExample { CanEdit = true },
             },
         };
 }
