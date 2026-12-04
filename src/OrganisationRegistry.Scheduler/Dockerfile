@@ -1,4 +1,4 @@
-FROM alpine:3.10.3
+FROM alpine:3.25.0
 
 RUN apk --no-cache add curl
 
