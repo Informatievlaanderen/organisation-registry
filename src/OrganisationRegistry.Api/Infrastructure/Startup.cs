@@ -302,9 +302,13 @@ public class Startup
                             {
                                 x.EnableAnnotations();
                                 x.OperationFilter<ProblemJsonResponseFilter>();
+                                x.OperationFilter<ProblemDetailsExampleFilter>();
                                 x.OperationFilter<PaginationHeaderOperationFilter>();
+                                x.OperationFilter<TextPlainResponseFilter>();
+                                x.OperationFilter<JsonOnlyMediaTypeFilter>();
                                 x.CustomSchemaIds(type => type.ToString());
                                 x.DocumentFilter<TagDescriptionDocumentFilter>();
+                                x.DocumentFilter<AuthPoliciesSummaryDocumentFilter>();
                             },
                         },
                         ApiInfo = (_, description) => new OpenApiInfo
@@ -431,6 +435,7 @@ public class Startup
         StartupHelpers.CheckDatabases(healthCheckService, DatabaseTag, loggerFactory).GetAwaiter().GetResult();
 
         app
+            .UseMiddleware<OpenApiServersMiddleware>()
             .UseDefaultForApi(
                 new StartupUseOptions
                 {
@@ -485,7 +490,7 @@ public class Startup
         "De documentatie is opgedeeld in vier delen:\n\n" +
         "| Deel | Waarvoor | Toegang |\n" +
         "|---|---|---|\n" +
-        "| **Authenticatie** | Aanmelden en gegevens van de huidige gebruiker | Zie de endpoints |\n" +
+        "| **Authenticatie** | Gegevens van de huidige gebruiker | Zie de endpoints |\n" +
         "| **Scherm APIs** | Beheers-API's van de beheerinterface: organisaties, organen, personen, parameters, rapporten, administratie en bulkimport | ACM/IDM Bearer-token voor de beschermde endpoints, de andere zijn anoniem |\n" +
         "| **Edit API** | Organisaties, contactgegevens, bankrekeningnummers, classificaties en sleutels aanmaken of aanpassen vanuit andere systemen | Beschermd: Bearer-token met de vereiste scope |\n" +
         "| **Zoeken en export** | Zoeken, Power BI-exports en datadump | Anoniem |\n\n" +

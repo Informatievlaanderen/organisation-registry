@@ -14,6 +14,7 @@ using OrganisationRegistry.Api.Infrastructure.Swagger.Examples;
 using OrganisationRegistry.SqlServer.Body;
 using OrganisationRegistry.SqlServer.Infrastructure;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Body.LifecyclePhase.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -25,7 +26,7 @@ public class BodyLifecyclePhaseController : OrganisationRegistryController
     /// <summary>Vraag een lijst van levensloopfasen voor een orgaan op.</summary>
     /// <response code="200">Een lijst van levensloopfasen voor een orgaan.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<BodyLifecyclePhaseListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BodyLifecyclePhaseListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BodyLifecyclePhaseListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid bodyId)
@@ -46,7 +47,7 @@ public class BodyLifecyclePhaseController : OrganisationRegistryController
     /// <response code="200">Als de levensloopfase gevonden is.</response>
     /// <response code="404">Als de levensloopfase niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BodyLifecyclePhaseResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid bodyId, [FromRoute] Guid id)
     {
@@ -55,6 +56,6 @@ public class BodyLifecyclePhaseController : OrganisationRegistryController
         if (bodyLifecyclePhase == null)
             return NotFound();
 
-        return Ok(bodyLifecyclePhase);
+        return Ok(new BodyLifecyclePhaseResponse(bodyLifecyclePhase));
     }
 }

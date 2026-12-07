@@ -22,10 +22,6 @@ public class TagDescriptionDocumentFilter : IDocumentFilter
     {
         // Authenticatie
         new(
-            "Security",
-            "Aanmelden",
-            "Endpoints voor het aanmelden via ACM/IDM en het uitwisselen van een autorisatiecode voor een token."),
-        new(
             "Authorization",
             "Huidige gebruiker",
             "De gegevens en rollen van de aangemelde gebruiker."),
@@ -107,7 +103,7 @@ public class TagDescriptionDocumentFilter : IDocumentFilter
 
     private static readonly TagGroup[] Groups =
     {
-        new("Authenticatie", new[] { "Security", "Authorization" }),
+        new("Authenticatie", new[] { "Authorization" }),
         new(
             "Scherm APIs",
             new[]

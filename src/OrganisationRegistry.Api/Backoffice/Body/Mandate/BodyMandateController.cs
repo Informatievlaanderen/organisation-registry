@@ -25,7 +25,7 @@ public class BodyMandateController : OrganisationRegistryController
     /// <summary>Vraag een lijst van mandaten voor een orgaan op.</summary>
     /// <response code="200">Een lijst van mandaten voor een orgaan.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<BodyMandateListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BodyMandateListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BodyMandateListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid bodyId)
@@ -46,7 +46,7 @@ public class BodyMandateController : OrganisationRegistryController
     /// <response code="200">Als het mandaat gevonden is.</response>
     /// <response code="404">Als het mandaat niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BodyMandateResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid bodyId, [FromRoute] Guid id)
     {

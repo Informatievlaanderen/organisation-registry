@@ -28,7 +28,7 @@ public class PersonCapacityController : OrganisationRegistryController
     /// <summary>Vraag een lijst van hoedanigheden voor een persoon op.</summary>
     /// <response code="200">Een lijst van hoedanigheden voor een persoon.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<PersonCapacityListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<PersonCapacityListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(PersonCapacityListExamples))]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid personId)
     {

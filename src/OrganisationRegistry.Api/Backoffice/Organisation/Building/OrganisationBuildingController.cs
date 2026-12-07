@@ -16,6 +16,7 @@ using OrganisationRegistry.Infrastructure.Authorization;
 using SqlServer.Infrastructure;
 using SqlServer.Organisation;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Organisation.Building.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -27,7 +28,7 @@ public class OrganisationBuildingController : OrganisationRegistryController
     /// <summary>Vraag een lijst van gebouwen voor een organisatie op.</summary>
     /// <response code="200">Een lijst van gebouwen voor een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationBuildingListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationBuildingListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationBuildingListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromServices] ISecurityService securityService, [FromServices] IMemoryCaches memoryCaches, [FromRoute] Guid organisationId)
@@ -48,7 +49,7 @@ public class OrganisationBuildingController : OrganisationRegistryController
     /// <response code="200">Als het gebouw gevonden is.</response>
     /// <response code="404">Als het gebouw niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationBuildingResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId, [FromRoute] Guid id)
     {
@@ -57,6 +58,6 @@ public class OrganisationBuildingController : OrganisationRegistryController
         if (organisation == null)
             return NotFound();
 
-        return Ok(organisation);
+        return Ok(new OrganisationBuildingResponse(organisation));
     }
 }

@@ -17,6 +17,7 @@ using SqlServer;
 using SqlServer.Infrastructure;
 using SqlServer.ProjectionState;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Admin.Projections.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -56,17 +57,17 @@ public class ProjectionsController : OrganisationRegistryController
     /// <response code="200">Een lijst van projectiestatussen.</response>
     [HttpGet("states")]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(ProjectionStateListExamples))]
-    [ProducesResponseType(typeof(List<ProjectionStateItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<ProjectionStateResponse>), StatusCodes.Status200OK)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
-        => Ok(await context.ProjectionStates
+        => Ok((await context.ProjectionStates
             .AsQueryable()
-            .ToListAsync());
+            .ToListAsync()).ConvertAll(item => new ProjectionStateResponse(item)));
 
     /// <summary>Vraag een projectiestatus op basis van het id op.</summary>
     /// <response code="200">Als de projectiestatus gevonden is.</response>
     /// <response code="404">Als de projectiestatus niet gevonden kan worden.</response>
     [HttpGet("states/{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProjectionStateResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, Guid id)
     {
@@ -76,13 +77,13 @@ public class ProjectionsController : OrganisationRegistryController
         if (state == null)
             return NotFound();
 
-        return Ok(state);
+        return Ok(new ProjectionStateResponse(state));
     }
 
     /// <summary>Vraag het sequentienummer op van het meest recente event.</summary>
     /// <response code="200">Het sequentienummer van het meest recente event.</response>
     [HttpGet("states/last-event")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(int), StatusCodes.Status200OK)]
     public async Task<IActionResult> LastEvent([FromServices] OrganisationRegistryContext context)
     {
         return Ok(await context.Events.AsQueryable().MaxAsync(x => x.Number));

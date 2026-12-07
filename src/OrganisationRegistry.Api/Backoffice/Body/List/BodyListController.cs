@@ -26,7 +26,7 @@ public class BodyListController : OrganisationRegistryController
     /// <summary>Vraag een lijst van organen op.</summary>
     /// <response code="200">Een lijst van organen.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<BodyListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BodyListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BodyListExamples))]
     public async Task<IActionResult> Get(
         [FromServices] OrganisationRegistryContext context)

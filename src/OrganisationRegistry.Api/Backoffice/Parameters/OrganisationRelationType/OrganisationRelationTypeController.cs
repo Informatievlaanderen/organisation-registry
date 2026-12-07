@@ -17,6 +17,7 @@ using Queries;
 using SqlServer.Infrastructure;
 using SqlServer.OrganisationRelationType;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.OrganisationRelationType.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -30,7 +31,7 @@ public class OrganisationRelationTypeController : OrganisationRegistryController
     /// <response code="200">Een lijst van organisatierelatietypes.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationRelationTypeListExamples))]
-    [ProducesResponseType(typeof(List<OrganisationRelationTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationRelationTypeResponse>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {
@@ -43,14 +44,14 @@ public class OrganisationRelationTypeController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedOrganisationRelationTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedOrganisationRelationTypes.Items.ToListAsync());
+        return Ok((await pagedOrganisationRelationTypes.Items.ToListAsync()).ConvertAll(item => new OrganisationRelationTypeResponse(item)));
     }
 
     /// <summary>Vraag een organisatierelatietype op.</summary>
     /// <response code="200">Als het organisatierelatietype gevonden is.</response>
     /// <response code="404">Als het organisatierelatietype niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationRelationTypeResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -59,6 +60,6 @@ public class OrganisationRelationTypeController : OrganisationRegistryController
         if (key == null)
             return NotFound();
 
-        return Ok(key);
+        return Ok(new OrganisationRelationTypeResponse(key));
     }
 }

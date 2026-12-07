@@ -19,6 +19,7 @@ using OrganisationRegistry.Infrastructure.Authorization;
 using SqlServer.Infrastructure;
 using SqlServer.Organisation;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Organisation.Key.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -64,7 +65,7 @@ public class OrganisationKeyController : OrganisationRegistryController
     /// <response code="200">Als de sleutel gevonden is.</response>
     /// <response code="404">Als de sleutel niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationKeyResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId, [FromRoute] Guid id)
     {
@@ -73,6 +74,6 @@ public class OrganisationKeyController : OrganisationRegistryController
         if (organisationKey == null)
             return NotFound();
 
-        return Ok(organisationKey);
+        return Ok(new OrganisationKeyResponse(organisationKey));
     }
 }

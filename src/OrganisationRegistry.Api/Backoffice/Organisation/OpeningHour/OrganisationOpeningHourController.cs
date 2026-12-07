@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 using SqlServer.Infrastructure;
 using SqlServer.Organisation;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Organisation.OpeningHour.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -26,7 +27,7 @@ public class OrganisationOpeningHourController : OrganisationRegistryController
     /// <response code="200">Een lijst van openingsuren voor de organisatie.</response>
     /// <response code="404">Als de organisatie niet gevonden kan worden.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationOpeningHourListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationOpeningHourListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationOpeningHourListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get(
@@ -49,7 +50,7 @@ public class OrganisationOpeningHourController : OrganisationRegistryController
     /// <response code="200">Als het openingsuur gevonden is.</response>
     /// <response code="404">Als het openingsuur of de organisatie niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationOpeningHourResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get(
         [FromServices] OrganisationRegistryContext context,
@@ -60,6 +61,6 @@ public class OrganisationOpeningHourController : OrganisationRegistryController
         if (openingHour == null)
             return NotFound();
 
-        return Ok(openingHour);
+        return Ok(new OrganisationOpeningHourResponse(openingHour));
     }
 }

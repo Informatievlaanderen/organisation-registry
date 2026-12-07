@@ -16,6 +16,7 @@ using OrganisationRegistry.Infrastructure.Authorization;
 using SqlServer.Infrastructure;
 using SqlServer.Organisation;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Organisation.Location.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -27,7 +28,7 @@ public class OrganisationLocationController : OrganisationRegistryController
     /// <summary>Vraag een lijst van locaties voor een organisatie op.</summary>
     /// <response code="200">Een lijst van locaties voor een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationLocationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationLocationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationLocationListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get(
@@ -57,7 +58,7 @@ public class OrganisationLocationController : OrganisationRegistryController
     /// <response code="200">Als de locatie gevonden is.</response>
     /// <response code="404">Als de locatie niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationLocationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId, [FromRoute] Guid id)
     {
@@ -66,6 +67,6 @@ public class OrganisationLocationController : OrganisationRegistryController
         if (organisation == null)
             return NotFound();
 
-        return Ok(organisation);
+        return Ok(new OrganisationLocationResponse(organisation));
     }
 }

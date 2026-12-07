@@ -18,6 +18,7 @@ using Queries;
 using Requests;
 using SqlServer.Configuration;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Admin.Configuration.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -30,7 +31,7 @@ public class ConfigurationController : OrganisationRegistryController
     /// <summary>Vraag een lijst van configuratiewaarden op.</summary>
     /// <response code="200">Een lijst van configuratiewaarden.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<ConfigurationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<ConfigurationValueResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(ConfigurationListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] ConfigurationContext context)
@@ -44,14 +45,14 @@ public class ConfigurationController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedConfiguration.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedConfiguration.Items.ToListAsync());
+        return Ok((await pagedConfiguration.Items.ToListAsync()).ConvertAll(item => new ConfigurationValueResponse(item)));
     }
 
     /// <summary>Vraag een configuratiewaarde op.</summary>
     /// <response code="200">Als de configuratiewaarde gevonden is.</response>
     /// <response code="404">Als de configuratiewaarde niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ConfigurationValueResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] ConfigurationContext context, [FromRoute] string id)
     {
@@ -63,7 +64,7 @@ public class ConfigurationController : OrganisationRegistryController
         if (configurationValue == null)
             return NotFound();
 
-        return Ok(configurationValue);
+        return Ok(new ConfigurationValueResponse(configurationValue));
     }
 
     /// <summary>Registreer een configuratiewaarde.</summary>

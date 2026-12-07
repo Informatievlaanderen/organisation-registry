@@ -32,6 +32,7 @@ public class StatusController : OrganisationRegistryController
     /// <summary>Vraag de status van de API op.</summary>
     /// <response code="200">Als de API actief en healthy is.</response>
     [HttpGet]
+    [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
     public async Task<IActionResult> Get()
         => await OkAsync("I'm ok!");
 
@@ -39,7 +40,7 @@ public class StatusController : OrganisationRegistryController
     /// <response code="200">De huidige feature toggle instellingen.</response>
     [HttpGet]
     [Route("toggles")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(TogglesConfigurationSection), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetToggles([FromServices] IOptions<TogglesConfigurationSection> toggles)
         => await OkAsync(toggles.Value);
 
@@ -47,7 +48,7 @@ public class StatusController : OrganisationRegistryController
     /// <response code="200">Een overzicht van features en hun status.</response>
     [HttpGet]
     [Route("features")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(Dictionary<string, bool>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetFeatures([FromServices] IFeatureManager featureManager)
     {
         var features = new Dictionary<string, bool>();

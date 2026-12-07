@@ -15,6 +15,7 @@ using Microsoft.EntityFrameworkCore;
 using SqlServer.Infrastructure;
 using SqlServer.Organisation;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Organisation.BankAccount.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -27,7 +28,7 @@ public class OrganisationBankAccountController : OrganisationRegistryController
     /// <summary>Vraag een lijst van bankrekeningnummers voor een organisatie op.</summary>
     /// <response code="200">Een lijst van bankrekeningnummers voor een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationBankAccountListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationBankAccountListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationBankAccountListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId)
@@ -48,7 +49,7 @@ public class OrganisationBankAccountController : OrganisationRegistryController
     /// <response code="200">Als de bankrekening gevonden is.</response>
     /// <response code="404">Als de bankrekening niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationBankAccountResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId, [FromRoute] Guid id)
     {
@@ -57,6 +58,6 @@ public class OrganisationBankAccountController : OrganisationRegistryController
         if (organisation == null)
             return NotFound();
 
-        return Ok(organisation);
+        return Ok(new OrganisationBankAccountResponse(organisation));
     }
 }

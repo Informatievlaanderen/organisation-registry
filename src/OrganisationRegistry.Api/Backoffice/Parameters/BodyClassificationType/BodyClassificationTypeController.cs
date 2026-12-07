@@ -18,6 +18,7 @@ using Queries;
 using SqlServer.BodyClassificationType;
 using SqlServer.Infrastructure;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.BodyClassificationType.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -32,7 +33,7 @@ public class BodyClassificationTypeController : OrganisationRegistryController
     /// <response code="200">Een lijst van orgaanclassificatietypes.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BodyClassificationTypeListExamples))]
-    [ProducesResponseType(typeof(List<BodyClassificationTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BodyClassificationTypeResponse>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {
@@ -45,14 +46,14 @@ public class BodyClassificationTypeController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedBodyClassificationTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedBodyClassificationTypes.Items.ToListAsync());
+        return Ok((await pagedBodyClassificationTypes.Items.ToListAsync()).ConvertAll(item => new BodyClassificationTypeResponse(item)));
     }
 
     /// <summary>Vraag een orgaanclassificatietype op.</summary>
     /// <response code="200">Als het orgaanclassificatietype gevonden is.</response>
     /// <response code="404">Als het orgaanclassificatietype niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BodyClassificationTypeResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -61,6 +62,6 @@ public class BodyClassificationTypeController : OrganisationRegistryController
         if (key == null)
             return NotFound();
 
-        return Ok(key);
+        return Ok(new BodyClassificationTypeResponse(key));
     }
 }

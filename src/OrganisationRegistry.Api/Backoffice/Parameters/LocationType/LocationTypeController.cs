@@ -19,6 +19,7 @@ using Queries;
 using SqlServer.Infrastructure;
 using SqlServer.LocationType;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.LocationType.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -32,7 +33,7 @@ public class LocationTypeController : OrganisationRegistryController
     /// <summary>Vraag een lijst van locatietypes op.</summary>
     /// <response code="200">Een lijst van locatietypes.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<LocationTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<LocationTypeListItemResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(LocationTypeListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get(
@@ -55,7 +56,7 @@ public class LocationTypeController : OrganisationRegistryController
     /// <response code="200">Als het locatietype gevonden is.</response>
     /// <response code="404">Als het locatietype niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(LocationTypeResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -64,6 +65,6 @@ public class LocationTypeController : OrganisationRegistryController
         if (key == null)
             return NotFound();
 
-        return Ok(key);
+        return Ok(new LocationTypeResponse(key));
     }
 }

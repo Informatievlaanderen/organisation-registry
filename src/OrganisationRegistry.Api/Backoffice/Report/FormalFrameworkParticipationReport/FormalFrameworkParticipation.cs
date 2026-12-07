@@ -54,31 +54,30 @@ public class FormalFrameworkParticipation
                         (!x.ValidTo.HasValue || x.ValidTo.Value >= DateTime.Now))
             .Select(x => x.BodyId);
 
-        var activeBodiesQuery = context.BodySeatGenderRatioBodyList
+        var activeBodies = context.BodySeatGenderRatioBodyList
             .Include(item => item.LifecyclePhaseValidities)
             .Include(item => item.PostsPerType)
-            .ThenInclude(item => item.Body)
             .Where(body => bodiesForFormalFramework.Contains(body.BodyId))
             .Where(body => body.OrganisationIsActive)
             .Where(body => body.LifecyclePhaseValidities.Any(y =>
                 y.RepresentsActivePhase &&
                 (!y.ValidFrom.HasValue || y.ValidFrom <= DateTime.Today) &&
-                (!y.ValidTo.HasValue || y.ValidTo >= DateTime.Today)));
+                (!y.ValidTo.HasValue || y.ValidTo >= DateTime.Today)))
+            .ToList();
 
-        var activeBodiesById = activeBodiesQuery
+        var activeBodiesById = activeBodies
             .ToDictionary(
                 x => x.BodyId,
                 x => x);
 
-        var activeBodyIds = activeBodiesById.Keys;
+        var activeBodyIds = activeBodiesById.Keys.ToList();
 
-        var activeSeatsPerType = activeBodiesQuery
+        var bodySeatGenderRatioPostsPerTypeItems = activeBodies
             .SelectMany(body => body.PostsPerType)
             .Where(post =>
                 (!post.BodySeatValidFrom.HasValue || post.BodySeatValidFrom <= DateTime.Today) &&
-                (!post.BodySeatValidTo.HasValue || post.BodySeatValidTo >= DateTime.Today));
-
-        var bodySeatGenderRatioPostsPerTypeItems = activeSeatsPerType.ToList();
+                (!post.BodySeatValidTo.HasValue || post.BodySeatValidTo >= DateTime.Today))
+            .ToList();
 
         var activeSeatIds = bodySeatGenderRatioPostsPerTypeItems
             .Select(item => item.BodySeatId)

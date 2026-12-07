@@ -13,6 +13,7 @@ using OrganisationRegistry.Api.Infrastructure.Swagger.Examples;
 using OrganisationRegistry.SqlServer.Infrastructure;
 using OrganisationRegistry.SqlServer.Person;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Person.Detail.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -24,7 +25,7 @@ public class PersonListController : OrganisationRegistryController
     /// <summary>Vraag een lijst van personen op.</summary>
     /// <response code="200">Een lijst van personen.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<PersonListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<PersonListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(PersonListExamples))]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {
