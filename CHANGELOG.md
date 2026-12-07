@@ -1,3 +1,10 @@
+## [1.348.2](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.1...v1.348.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **3880:** cleanup docs page ([0644136](https://github.com/informatievlaanderen/organisation-registry/commit/0644136098d381a35341d28d0c4bb20e22bf0be4))
+
 ## [1.348.1](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.0...v1.348.1) (2026-12-03)
 
 
