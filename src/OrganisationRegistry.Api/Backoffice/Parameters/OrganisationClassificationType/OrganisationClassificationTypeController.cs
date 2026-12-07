@@ -21,6 +21,7 @@ using Queries;
 using SqlServer.Infrastructure;
 using SqlServer.OrganisationClassificationType;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.OrganisationClassificationType.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -74,7 +75,7 @@ public class OrganisationClassificationTypeController : OrganisationRegistryCont
     /// <response code="200">Als het organisatieclassificatietype gevonden is.</response>
     /// <response code="404">Als het organisatieclassificatietype niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationClassificationTypeResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -83,6 +84,6 @@ public class OrganisationClassificationTypeController : OrganisationRegistryCont
         if (key == null)
             return NotFound();
 
-        return Ok(key);
+        return Ok(new OrganisationClassificationTypeResponse(key));
     }
 }

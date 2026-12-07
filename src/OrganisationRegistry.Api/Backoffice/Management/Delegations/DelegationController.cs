@@ -30,7 +30,7 @@ public class DelegationController : OrganisationRegistryController
     /// <response code="200">Een lijst van delegaties.</response>
     [HttpGet]
     [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.DelegationsRead])]
-    [ProducesResponseType(typeof(List<DelegationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<DelegationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(DelegationListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromServices] ISecurityService securityService)
@@ -55,7 +55,7 @@ public class DelegationController : OrganisationRegistryController
     /// <response code="404">Als de delegatie niet gevonden kan worden.</response>
     [HttpGet("{id}")]
     [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.DelegationsRead])]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(DelegationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {

@@ -33,7 +33,7 @@ public class LocationController : OrganisationRegistryController
     /// <response code="200">Een lijst van locaties.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(LocationListExamples))]
-    [ProducesResponseType(typeof(List<LocationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<LocationListQueryResult>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {
@@ -53,7 +53,7 @@ public class LocationController : OrganisationRegistryController
     /// <response code="200">Als de locatie gevonden is.</response>
     /// <response code="404">Als de locatie niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(LocationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {

@@ -55,6 +55,21 @@ using SqlServer.RegulationSubTheme;
 using SqlServer.RegulationTheme;
 using SqlServer.SeatType;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.BodyClassification.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.BodyClassificationType.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.Building.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.ContactType.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.FormalFrameworkCategory.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.LifecyclePhaseType.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.Location.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.LocationType.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.MandateRoleType.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.OrganisationClassification.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.OrganisationRelationType.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.Purpose.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.RegulationSubTheme.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.RegulationTheme.Responses;
+using OrganisationRegistry.Api.Backoffice.Parameters.SeatType.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -70,7 +85,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van orgaanclassificaties.</response>
     [HttpGet("bodyclassifications")]
-    [ProducesResponseType(typeof(List<BodyClassificationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BodyClassificationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BodyClassificationListExamples))]
     public async Task<IActionResult> GetBodyClassifications([FromServices] OrganisationRegistryContext context)
     {
@@ -93,7 +108,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van orgaanclassificatietypes.</response>
     [HttpGet("bodyclassificationtypes")]
-    [ProducesResponseType(typeof(List<BodyClassificationTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BodyClassificationTypeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BodyClassificationTypeListExamples))]
     public async Task<IActionResult> GetBodyClassificationTypes([FromServices] OrganisationRegistryContext context)
     {
@@ -106,7 +121,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedBodyClassificationTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedBodyClassificationTypes.Items.ToListAsync());
+        return Ok((await pagedBodyClassificationTypes.Items.ToListAsync()).ConvertAll(item => new BodyClassificationTypeResponse(item)));
     }
 
     /// <summary>Vraag een lijst van gebouwen op.</summary>
@@ -116,7 +131,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van gebouwen.</response>
     [HttpGet("buildings")]
-    [ProducesResponseType(typeof(List<BuildingListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BuildingResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BuildingListExamples))]
     public async Task<IActionResult> GetBuildings([FromServices] OrganisationRegistryContext context)
     {
@@ -129,7 +144,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedBuildings.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedBuildings.Items.ToListAsync());
+        return Ok((await pagedBuildings.Items.ToListAsync()).ConvertAll(item => new BuildingResponse(item)));
     }
 
     /// <summary>Vraag een lijst van beleidsvelden op.</summary>
@@ -139,7 +154,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van beleidsvelden.</response>
     [HttpGet("purposes")]
-    [ProducesResponseType(typeof(List<PurposeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<PurposeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(PurposeListExamples))]
     public async Task<IActionResult> GetPurposes([FromServices] OrganisationRegistryContext context)
     {
@@ -152,7 +167,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedPurposes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedPurposes.Items.ToListAsync());
+        return Ok((await pagedPurposes.Items.ToListAsync()).ConvertAll(item => new PurposeResponse(item)));
     }
 
     /// <summary>Vraag een lijst van regelgevingsubthema's op.</summary>
@@ -162,7 +177,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van regelgevingsubthema's.</response>
     [HttpGet("regulationsubthemes")]
-    [ProducesResponseType(typeof(List<RegulationSubThemeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<RegulationSubThemeListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(RegulationSubThemeListExamples))]
     public async Task<IActionResult> GetRegulationSubThemes([FromServices] OrganisationRegistryContext context)
     {
@@ -185,7 +200,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van regelgevingthema's.</response>
     [HttpGet("regulationthemes")]
-    [ProducesResponseType(typeof(List<RegulationThemeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<RegulationThemeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(RegulationThemeListExamples))]
     public async Task<IActionResult> GetRegulationThemes([FromServices] OrganisationRegistryContext context)
     {
@@ -198,7 +213,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedRegulationThemes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedRegulationThemes.Items.ToListAsync());
+        return Ok((await pagedRegulationThemes.Items.ToListAsync()).ConvertAll(item => new RegulationThemeResponse(item)));
     }
 
     /// <summary>Vraag een lijst van zeteltypen op.</summary>
@@ -208,7 +223,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van zeteltypen.</response>
     [HttpGet("seattypes")]
-    [ProducesResponseType(typeof(List<SeatTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<SeatTypeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(SeatTypeListExamples))]
     public async Task<IActionResult> GetSeatTypes([FromServices] OrganisationRegistryContext context)
     {
@@ -221,7 +236,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedSeatTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedSeatTypes.Items.ToListAsync());
+        return Ok((await pagedSeatTypes.Items.ToListAsync()).ConvertAll(item => new SeatTypeResponse(item)));
     }
 
     /// <summary>Vraag een lijst van organisatie relatie types op.</summary>
@@ -231,7 +246,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van organisatie relatie types.</response>
     [HttpGet("organisationrelationtypes")]
-    [ProducesResponseType(typeof(List<OrganisationRelationTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationRelationTypeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationRelationTypeListExamples))]
     public async Task<IActionResult> GetOrganisationRelationTypes([FromServices] OrganisationRegistryContext context)
     {
@@ -244,7 +259,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedOrganisationRelationTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedOrganisationRelationTypes.Items.ToListAsync());
+        return Ok((await pagedOrganisationRelationTypes.Items.ToListAsync()).ConvertAll(item => new OrganisationRelationTypeResponse(item)));
     }
 
     /// <summary>Vraag een lijst van organisatie classificatie types op.</summary>
@@ -279,7 +294,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van organisatie classificaties.</response>
     [HttpGet("organisationclassifications")]
-    [ProducesResponseType(typeof(List<OrganisationClassificationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationClassificationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationClassificationListExamples))]
     public async Task<IActionResult> GetOrganisationClassifications([FromServices] OrganisationRegistryContext context)
     {
@@ -302,7 +317,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van mandaat rol types.</response>
     [HttpGet("mandateroletypes")]
-    [ProducesResponseType(typeof(List<MandateRoleTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<MandateRoleTypeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(MandateRoleTypeListExamples))]
     public async Task<IActionResult> GetMandateRoleTypes([FromServices] OrganisationRegistryContext context)
     {
@@ -315,7 +330,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedMandateRoleTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedMandateRoleTypes.Items.ToListAsync());
+        return Ok((await pagedMandateRoleTypes.Items.ToListAsync()).ConvertAll(item => new MandateRoleTypeResponse(item)));
     }
 
     /// <summary>Vraag een lijst van locatie types op.</summary>
@@ -325,7 +340,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van locatie types.</response>
     [HttpGet("locationtypes")]
-    [ProducesResponseType(typeof(List<LocationTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<LocationTypeListItemResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(LocationTypeListExamples))]
     public async Task<IActionResult> GetLocationTypes(
         [FromServices] OrganisationRegistryContext context,
@@ -350,7 +365,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van locaties.</response>
     [HttpGet("locations")]
-    [ProducesResponseType(typeof(List<LocationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<LocationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(LocationListExamples))]
     public async Task<IActionResult> GetLocations([FromServices] OrganisationRegistryContext context)
     {
@@ -373,7 +388,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van levensloopfase types.</response>
     [HttpGet("lifecyclephasetypes")]
-    [ProducesResponseType(typeof(List<LifecyclePhaseTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<LifecyclePhaseTypeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(LifecyclePhaseTypeListExamples))]
     public async Task<IActionResult> GetLifecyclePhaseTypes([FromServices] OrganisationRegistryContext context)
     {
@@ -386,7 +401,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedLifecyclePhaseTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedLifecyclePhaseTypes.Items.ToListAsync());
+        return Ok((await pagedLifecyclePhaseTypes.Items.ToListAsync()).ConvertAll(item => new LifecyclePhaseTypeResponse(item)));
     }
 
     /// <summary>Vraag een lijst van benaming types op.</summary>
@@ -470,7 +485,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van toepassingsgebied categorieën.</response>
     [HttpGet("formalframeworkcategories")]
-    [ProducesResponseType(typeof(List<FormalFrameworkCategoryListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<FormalFrameworkCategoryResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(FormalFrameworkCategoryListExamples))]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {
@@ -483,7 +498,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedFormalFrameworkCategories.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedFormalFrameworkCategories.Items.ToListAsync());
+        return Ok((await pagedFormalFrameworkCategories.Items.ToListAsync()).ConvertAll(item => new FormalFrameworkCategoryResponse(item)));
     }
 
     /// <summary>Vraag een lijst van toepassingsgebieden op.</summary>
@@ -516,7 +531,7 @@ public class ParameterController : OrganisationRegistryController
     /// </remarks>
     /// <response code="200">Een lijst van contact types.</response>
     [HttpGet("contacttypes")]
-    [ProducesResponseType(typeof(List<ContactTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<ContactTypeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(ContactTypeListExamples))]
     public async Task<IActionResult> GetContactTypes([FromServices] OrganisationRegistryContext context)
     {
@@ -529,7 +544,7 @@ public class ParameterController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedContactTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedContactTypes.Items.ToListAsync());
+        return Ok((await pagedContactTypes.Items.ToListAsync()).ConvertAll(item => new ContactTypeResponse(item)));
     }
 
     /// <summary>Vraag een lijst van hoedanigheden op.</summary>

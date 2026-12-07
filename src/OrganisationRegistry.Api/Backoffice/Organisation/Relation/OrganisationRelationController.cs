@@ -27,7 +27,7 @@ public class OrganisationRelationController : OrganisationRegistryController
     /// <summary>Vraag een lijst van relaties voor een organisatie op.</summary>
     /// <response code="200">Een lijst van relaties voor een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationRelationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationRelationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationRelationListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromServices] ISecurityService securityService, [FromServices] IMemoryCaches memoryCaches, [FromRoute] Guid organisationId)
@@ -48,7 +48,7 @@ public class OrganisationRelationController : OrganisationRegistryController
     /// <response code="200">Als de relatie gevonden is.</response>
     /// <response code="404">Als de relatie niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationRelationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId, [FromRoute] Guid id)
     {

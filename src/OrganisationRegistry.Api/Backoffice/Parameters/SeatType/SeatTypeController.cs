@@ -18,6 +18,7 @@ using Queries;
 using SqlServer.Infrastructure;
 using SqlServer.SeatType;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.SeatType.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -31,7 +32,7 @@ public class SeatTypeController : OrganisationRegistryController
     /// <summary>Vraag een lijst van zeteltypes op.</summary>
     /// <response code="200">Een lijst van zeteltypes.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<SeatTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<SeatTypeResponse>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(SeatTypeListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
@@ -45,14 +46,14 @@ public class SeatTypeController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedSeatTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedSeatTypes.Items.ToListAsync());
+        return Ok((await pagedSeatTypes.Items.ToListAsync()).ConvertAll(item => new SeatTypeResponse(item)));
     }
 
     /// <summary>Vraag een zeteltype op.</summary>
     /// <response code="200">Als het zeteltype gevonden is.</response>
     /// <response code="404">Als het zeteltype niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(SeatTypeResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -61,6 +62,6 @@ public class SeatTypeController : OrganisationRegistryController
         if (key == null)
             return NotFound();
 
-        return Ok(key);
+        return Ok(new SeatTypeResponse(key));
     }
 }

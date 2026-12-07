@@ -19,6 +19,7 @@ using OrganisationRegistry.SqlServer.Infrastructure;
 using SqlServer.OrganisationClassification;
 using Infrastructure.Swagger.Examples;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.OrganisationClassification.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -97,7 +98,7 @@ public class OrganisationClassificationReportController : OrganisationRegistryCo
     /// <returns></returns>
     /// <response code="200">Het rapport: Alle classificaties voor het classificatietype "Beleidsdomein".</response>
     [HttpGet("policydomainclassifications")]
-    [ProducesResponseType(typeof(List<OrganisationClassificationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationClassificationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationClassificationListExamples))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -129,7 +130,7 @@ public class OrganisationClassificationReportController : OrganisationRegistryCo
     /// <returns></returns>
     /// <response code="200">Het rapport: Alle classificaties voor het classificatietype "Bevoegde minister".</response>
     [HttpGet("responsibleministerclassifications")]
-    [ProducesResponseType(typeof(List<OrganisationClassificationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationClassificationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationClassificationListExamples))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

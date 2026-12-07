@@ -84,7 +84,7 @@ public class BodyParticipationReportController : OrganisationRegistryController
     /// <returns></returns>
     /// <response code="200">Het rapport: Meer Evenwichtige Participatie per orgaan - totaal.</response>
     [HttpGet("bodyparticipation/{bodyId}/totals")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BodyParticipationTotals), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetBodyParticipationTotals(

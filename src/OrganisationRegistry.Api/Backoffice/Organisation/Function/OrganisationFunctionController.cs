@@ -29,7 +29,7 @@ public class OrganisationFunctionController : OrganisationRegistryController
     /// <summary>Vraag een lijst van functies voor een organisatie op.</summary>
     /// <response code="200">Een lijst van functies voor een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationFunctionListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationFunctionListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationFunctionListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromServices] ISecurityService securityService, [FromServices] IMemoryCaches memoryCaches, [FromRoute] Guid organisationId)
@@ -50,7 +50,7 @@ public class OrganisationFunctionController : OrganisationRegistryController
     /// <response code="200">Als de functie gevonden is.</response>
     /// <response code="404">Als de functie niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationFunctionResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId, [FromRoute] Guid id)
     {

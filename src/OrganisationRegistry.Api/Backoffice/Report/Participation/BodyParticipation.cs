@@ -56,8 +56,13 @@ public class BodyParticipation
         FilteringHeader<BodyParticipationFilter> filteringHeader,
         DateTime today)
     {
-        if (filteringHeader.Filter is not { } filter)
-            throw new NullReferenceException("filteringHeader.Filter should not be null");
+        // Without an X-Filtering header use the default of the UI filter (only seats entitled to vote),
+        // instead of failing with a 500.
+        var filter = filteringHeader.Filter ?? new BodyParticipationFilter
+        {
+            EntitledToVote = true,
+            NotEntitledToVote = false,
+        };
 
         // No checkboxes are enabled
         if (!filter.EntitledToVote && !filter.NotEntitledToVote)

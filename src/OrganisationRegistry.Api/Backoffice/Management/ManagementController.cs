@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Infrastructure;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiVersion("1.0")]
@@ -18,6 +19,7 @@ public class ManagementController : OrganisationRegistryController
     /// <summary>Vraag een lijst van dagnamen voor de huidige taal op.</summary>
     /// <response code="200">Een lijst van dagnamen voor de huidige taal.</response>
     [HttpGet("days")]
+    [ProducesResponseType(typeof(List<Day>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetDayNames()
     {
         var days = new List<Day>();
@@ -37,6 +39,7 @@ public class ManagementController : OrganisationRegistryController
     /// <summary>Vraag een lijst van tijdsloten per 30 minuten op.</summary>
     /// <response code="200">Een lijst van tijdsloten per 30 minuten.</response>
     [HttpGet("hours")]
+    [ProducesResponseType(typeof(List<Hour>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetHours()
     {
         var hours = new List<Hour>();

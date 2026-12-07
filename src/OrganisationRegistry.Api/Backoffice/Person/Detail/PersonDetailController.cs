@@ -13,6 +13,7 @@ using OrganisationRegistry.Infrastructure.Authorization;
 using Security;
 using OrganisationRegistry.SqlServer.Infrastructure;
 using OrganisationRegistry.SqlServer.Person;
+using OrganisationRegistry.Api.Backoffice.Person.Detail.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -27,7 +28,7 @@ public class PersonDetailController : OrganisationRegistryController
     /// <response code="200">Als de persoon gevonden is.</response>
     /// <response code="404">Als de persoon niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(PersonResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get(
         [FromServices] ISecurityService securityService,
@@ -41,8 +42,8 @@ public class PersonDetailController : OrganisationRegistryController
 
         var authInfo = await HttpContext.GetAuthenticateInfoAsync();
         if (new PeoplePolicy().Check(await securityService.GetUser(User)).IsSuccessful)
-            return Ok(person);
+            return Ok(new PersonResponse(person));
 
-        return Ok(new PersonListItem { Id = person.Id, FirstName = person.FirstName, Name = person.Name });
+        return Ok(new PersonResponse(new PersonListItem { Id = person.Id, FirstName = person.FirstName, Name = person.Name }));
     }
 }

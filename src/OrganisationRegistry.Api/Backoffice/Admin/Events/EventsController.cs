@@ -28,7 +28,7 @@ public class EventsController : OrganisationRegistryController
     /// <summary>Vraag een lijst van events op.</summary>
     /// <response code="200">Een lijst van events.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<EventListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<EventWithData>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(EventListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
@@ -49,7 +49,7 @@ public class EventsController : OrganisationRegistryController
     /// <response code="200">Het event met de opgegeven ID.</response>
     /// <response code="404">Als het event niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(EventWithData), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] int id)
     {

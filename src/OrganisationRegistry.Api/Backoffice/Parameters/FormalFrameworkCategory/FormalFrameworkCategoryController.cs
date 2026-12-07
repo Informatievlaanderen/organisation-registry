@@ -18,6 +18,7 @@ using Queries;
 using SqlServer.FormalFrameworkCategory;
 using SqlServer.Infrastructure;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.FormalFrameworkCategory.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -32,7 +33,7 @@ public class FormalFrameworkCategoryController : OrganisationRegistryController
     /// <response code="200">Een lijst van toepassingsgebiedcategorieën.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(FormalFrameworkCategoryListExamples))]
-    [ProducesResponseType(typeof(List<FormalFrameworkCategoryListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<FormalFrameworkCategoryResponse>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {
@@ -45,14 +46,14 @@ public class FormalFrameworkCategoryController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedFormalFrameworkCategories.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedFormalFrameworkCategories.Items.ToListAsync());
+        return Ok((await pagedFormalFrameworkCategories.Items.ToListAsync()).ConvertAll(item => new FormalFrameworkCategoryResponse(item)));
     }
 
     /// <summary>Vraag een toepassingsgebiedcategorie op.</summary>
     /// <response code="200">Als de toepassingsgebiedcategorie gevonden is.</response>
     /// <response code="404">Als de toepassingsgebiedcategorie niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(FormalFrameworkCategoryResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -61,6 +62,6 @@ public class FormalFrameworkCategoryController : OrganisationRegistryController
         if (formalFrameworkCategory == null)
             return NotFound();
 
-        return Ok(formalFrameworkCategory);
+        return Ok(new FormalFrameworkCategoryResponse(formalFrameworkCategory));
     }
 }

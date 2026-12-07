@@ -18,6 +18,7 @@ using Queries;
 using SqlServer.BodyClassification;
 using SqlServer.Infrastructure;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.BodyClassification.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -31,7 +32,7 @@ public class BodyClassificationController : OrganisationRegistryController
     /// <summary>Vraag een lijst van orgaanclassificaties op.</summary>
     /// <response code="200">Een lijst van orgaanclassificaties.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<BodyClassificationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BodyClassificationListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BodyClassificationListExamples))]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
@@ -52,7 +53,7 @@ public class BodyClassificationController : OrganisationRegistryController
     /// <response code="200">Als de orgaanclassificatie gevonden is.</response>
     /// <response code="404">Als de orgaanclassificatie niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BodyClassificationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -61,6 +62,6 @@ public class BodyClassificationController : OrganisationRegistryController
         if (bodyClassification == null)
             return NotFound();
 
-        return Ok(bodyClassification);
+        return Ok(new BodyClassificationResponse(bodyClassification));
     }
 }

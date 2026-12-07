@@ -28,7 +28,7 @@ public class PersonFunctionController : OrganisationRegistryController
     /// <summary>Vraag een lijst van functies voor een persoon op.</summary>
     /// <response code="200">Een lijst van functies voor een persoon.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<PersonFunctionListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<PersonFunctionListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(PersonFunctionListExamples))]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid personId)
     {

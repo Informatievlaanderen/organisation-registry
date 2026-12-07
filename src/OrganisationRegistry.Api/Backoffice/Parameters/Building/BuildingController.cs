@@ -18,6 +18,7 @@ using Queries;
 using SqlServer.Building;
 using SqlServer.Infrastructure;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.Building.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -32,7 +33,7 @@ public class BuildingController : OrganisationRegistryController
     /// <response code="200">Een lijst van gebouwen.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(BuildingListExamples))]
-    [ProducesResponseType(typeof(List<BuildingListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<BuildingResponse>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {
@@ -45,14 +46,14 @@ public class BuildingController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedBuildings.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedBuildings.Items.ToListAsync());
+        return Ok((await pagedBuildings.Items.ToListAsync()).ConvertAll(item => new BuildingResponse(item)));
     }
 
     /// <summary>Vraag een gebouw op.</summary>
     /// <response code="200">Als het gebouw gevonden is.</response>
     /// <response code="404">Als het gebouw niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BuildingResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -61,6 +62,6 @@ public class BuildingController : OrganisationRegistryController
         if (building == null)
             return NotFound();
 
-        return Ok(building);
+        return Ok(new BuildingResponse(building));
     }
 }

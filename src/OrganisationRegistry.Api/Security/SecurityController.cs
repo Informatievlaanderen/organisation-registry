@@ -18,6 +18,8 @@ using OrganisationRegistry.Infrastructure.Configuration;
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
 [OrganisationRegistryRoute("security")]
+// Only used by the user interface to sign in: left out of the OpenAPI document (the endpoints keep working).
+[ApiExplorerSettings(IgnoreApi = true)]
 public class SecurityController : OrganisationRegistryController
 {
     private readonly ILogger<SecurityController> _logger;
@@ -63,10 +65,12 @@ public class SecurityController : OrganisationRegistryController
 
     [HttpGet]
     [OrganisationRegistryAuthorize]
+    [ProducesResponseType(typeof(SecurityInformation), StatusCodes.Status200OK)]
     public async Task<IActionResult> Get([FromServices] ISecurityService securityService)
         => Ok(await securityService.GetSecurityInformation(User));
 
     [HttpGet("info")]
+    [ProducesResponseType(typeof(OidcClientConfiguration), StatusCodes.Status200OK)]
     public async Task<IActionResult> Info()
         => await OkAsync(new OidcClientConfiguration(_openIdConnectConfiguration));
 

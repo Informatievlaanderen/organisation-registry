@@ -71,7 +71,7 @@ public class OrganisationCapacityController : OrganisationRegistryController
     /// <response code="200">Als de hoedanigheid gevonden is.</response>
     /// <response code="404">Als de hoedanigheid niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationCapacityResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId, [FromRoute] Guid id)
     {

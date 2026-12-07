@@ -18,6 +18,7 @@ using Queries;
 using SqlServer.Infrastructure;
 using SqlServer.MandateRoleType;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.MandateRoleType.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -32,7 +33,7 @@ public class MandateRoleTypeController : OrganisationRegistryController
     /// <response code="200">Een lijst van mandaat rol types.</response>
     [HttpGet]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(MandateRoleTypeListExamples))]
-    [ProducesResponseType(typeof(List<MandateRoleTypeListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<MandateRoleTypeResponse>), StatusCodes.Status200OK)]
     [ActionName("List")]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {
@@ -45,14 +46,14 @@ public class MandateRoleTypeController : OrganisationRegistryController
         Response.AddPaginationResponse(pagedMandateRoleTypes.PaginationInfo);
         Response.AddSortingResponse(sorting.SortBy, sorting.SortOrder);
 
-        return Ok(await pagedMandateRoleTypes.Items.ToListAsync());
+        return Ok((await pagedMandateRoleTypes.Items.ToListAsync()).ConvertAll(item => new MandateRoleTypeResponse(item)));
     }
 
     /// <summary>Vraag een mandaat rol type op.</summary>
     /// <response code="200">Als het mandaat rol type gevonden is.</response>
     /// <response code="404">Als het mandaat rol type niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(MandateRoleTypeResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {
@@ -61,6 +62,6 @@ public class MandateRoleTypeController : OrganisationRegistryController
         if (key == null)
             return NotFound();
 
-        return Ok(key);
+        return Ok(new MandateRoleTypeResponse(key));
     }
 }

@@ -25,7 +25,7 @@ public class OrganisationChildrenController : OrganisationRegistryController
     /// <summary>Vraag een lijst van onderdelen van een organisatie op.</summary>
     /// <response code="200">Een lijst van onderdelen van een organisatie.</response>
     [HttpGet]
-    [ProducesResponseType(typeof(List<OrganisationChildListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationChildListQueryResult>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationChildListExamples))]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid organisationId)
     {

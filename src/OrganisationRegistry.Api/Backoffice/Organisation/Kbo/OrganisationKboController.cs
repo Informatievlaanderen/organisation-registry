@@ -28,7 +28,7 @@ public class OrganisationKboController : OrganisationRegistryController
     /// <response code="200">De beëindigingsstatus van de organisatie gekoppeld aan de KBO.</response>
     [HttpGet("{id}/kbo/{kboNumber}/termination")]
     [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.System])]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(OrganisationTerminationResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetTerminationStatus(
         [FromServices] OrganisationRegistryContext context,
         [FromRoute] string kboNumber,
@@ -46,7 +46,7 @@ public class OrganisationKboController : OrganisationRegistryController
     /// <response code="200">Een lijst van te beëindigen organisaties volgens de KBO.</response>
     [HttpGet("kbo/terminated")]
     [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.System])]
-    [ProducesResponseType(typeof(List<OrganisationTerminationListItem>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(List<OrganisationTermination>), StatusCodes.Status200OK)]
     [SwaggerResponseExample(StatusCodes.Status200OK, typeof(OrganisationTerminationListExamples))]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context)
     {

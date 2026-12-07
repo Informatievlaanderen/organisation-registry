@@ -22,7 +22,7 @@ public class BodyBalancedParticipationController : OrganisationRegistryControlle
     /// <response code="200">Als het orgaan gevonden is.</response>
     /// <response code="404">Als het orgaan niet gevonden kan worden.</response>
     [HttpGet("{id}/balancedparticipation")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(BodyBalancedParticipationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context, [FromRoute] Guid id)
     {

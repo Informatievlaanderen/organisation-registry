@@ -21,6 +21,7 @@ using Queries;
 using SqlServer.Infrastructure;
 using SqlServer.LabelType;
 using Swashbuckle.AspNetCore.Filters;
+using OrganisationRegistry.Api.Backoffice.Parameters.LabelType.Responses;
 
 [ApiVersion("1.0")]
 [AdvertiseApiVersions("1.0")]
@@ -70,7 +71,7 @@ public class LabelTypeController : OrganisationRegistryController
     /// <response code="200">Als het benamingstype gevonden is.</response>
     /// <response code="404">Als het benamingstype niet gevonden kan worden.</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(LabelTypeResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Get([FromServices] OrganisationRegistryContext context,
         [FromRoute] Guid id)
@@ -80,6 +81,6 @@ public class LabelTypeController : OrganisationRegistryController
         if (key == null)
             return NotFound();
 
-        return Ok(key);
+        return Ok(new LabelTypeResponse(key));
     }
 }
