@@ -1,3 +1,10 @@
+## [1.348.3](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.2...v1.348.3) (2026-12-15)
+
+
+### Bug Fixes
+
+* **or-3895:** role vo medewerker should also be able to read reports ([53abe8f](https://github.com/informatievlaanderen/organisation-registry/commit/53abe8f5cbb31dca0b58b5b1aed0a7b0a7c41c85))
+
 ## [1.348.2](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.1...v1.348.2) (2026-12-07)
 
 
