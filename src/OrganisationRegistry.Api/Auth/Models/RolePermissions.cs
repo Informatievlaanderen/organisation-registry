@@ -51,6 +51,11 @@ public static class RolePermissions
         [
             new GlobalPermission("reports", CrudOperation.Read),
         ],
+
+        [Role.VoMedewerker] =
+        [
+            new GlobalPermission("reports", CrudOperation.Read),
+        ],
     };
 
     /// <summary>
