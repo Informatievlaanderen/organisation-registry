@@ -1,5 +1,6 @@
 namespace OrganisationRegistry.Organisation;
 
+[System.Obsolete("Use UpdateOrganisationInfo instead: its handler applies only the fields the user may edit (OrganisationInfoPolicy). No longer sent by the API; kept until retired.")]
 public class UpdateOrganisationInfoLimitedToVlimpers : BaseCommand<OrganisationId>
 {
     public OrganisationId OrganisationId => Id;

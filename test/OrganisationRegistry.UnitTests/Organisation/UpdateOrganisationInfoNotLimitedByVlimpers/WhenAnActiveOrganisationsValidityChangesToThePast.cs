@@ -1,3 +1,5 @@
+// Covers a deprecated command/handler that stays until it is retired.
+#pragma warning disable CS0618
 namespace OrganisationRegistry.UnitTests.Organisation.UpdateOrganisationInfoNotLimitedByVlimpers;
 
 using System;
