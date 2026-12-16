@@ -8,6 +8,7 @@ using Infrastructure.Domain;
 using Microsoft.Extensions.Logging;
 using Purpose;
 
+[System.Obsolete("Use UpdateOrganisationInfo instead: its handler applies only the fields the user may edit (OrganisationInfoPolicy). No longer sent by the API; kept until retired.")]
 public class UpdateOrganisationNotLimitedToVlimpersCommandHandler :
     BaseCommandHandler<UpdateOrganisationNotLimitedToVlimpersCommandHandler>,
     ICommandEnvelopeHandler<UpdateOrganisationInfoNotLimitedToVlimpers>

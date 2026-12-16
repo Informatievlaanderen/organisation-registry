@@ -50,11 +50,18 @@ public class OrganisationDetailCommandController : OrganisationRegistryCommandCo
 
     /// <summary>Pas een organisatie aan.</summary>
     /// <remarks>
-    /// Welke velden de gebruiker mag wijzigen hangt af van zijn rechten op deze organisatie:
-    /// alle velden (AlgemeenBeheerder; DecentraalBeheerder op de eigen organisatie die niet onder
-    /// Vlimpersbeheer valt), enkel de Vlimpers-velden (VlimpersBeheerder op een organisatie onder
-    /// Vlimpersbeheer) of enkel de overige velden (DecentraalBeheerder op de eigen organisatie onder
-    /// Vlimpersbeheer).
+    /// Welke velden de gebruiker mag wijzigen hangt af van zijn rol en de organisatie:
+    ///
+    /// - Algemeen beheerder: alle velden, op elke organisatie.
+    /// - (VO) Decentraal beheerder, eigen organisatie die niet onder Vlimpersbeheer valt: alle velden.
+    /// - (VO) Decentraal beheerder, eigen organisatie onder Vlimpersbeheer: enkel `description`,
+    ///   `purposeIds` en `showOnVlaamseOverheidSites`.
+    /// - Vlimpers beheerder, organisatie onder Vlimpersbeheer: enkel `name`, `shortName`, `article`,
+    ///   `validFrom`, `validTo`, `operationalValidFrom` en `operationalValidTo`.
+    ///
+    /// Stuur altijd alle velden mee. Wijzigingen aan velden die de gebruiker niet mag aanpassen worden
+    /// voorlopig genegeerd; in een latere versie geven ze een 400 terug.
+    /// Bij een KBO-gekoppelde organisatie kunnen `name` en `shortName` nooit gewijzigd worden.
     /// </remarks>
     /// <response code="200">Als de organisatie succesvol aangepast is.</response>
     /// <response code="400">Als de validatie voor de organisatie mislukt is.</response>
