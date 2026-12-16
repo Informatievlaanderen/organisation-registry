@@ -45,30 +45,6 @@ export class UpdateOrganisationService {
       .map(this.getLocationHeader);
   }
 
-  public updateInfoNotLimitedToVlimpers(organisationId, organisation: UpdateOrganisationRequest): Observable<string> {
-    const url = `${this.organisationsUrl}/${organisationId}/notlimitedtovlimpers`;
-
-    let headers = new HeadersBuilder()
-      .json()
-      .build();
-
-    return this.http
-      .put(url, JSON.stringify(organisation), { headers: headers })
-      .map(this.getLocationHeader);
-  }
-
-  public updateInfoLimitedToVlimpers(organisationId, organisation: UpdateOrganisationRequest): Observable<string> {
-    const url = `${this.organisationsUrl}/${organisationId}/limitedtovlimpers`;
-
-    let headers = new HeadersBuilder()
-      .json()
-      .build();
-
-    return this.http
-      .put(url, JSON.stringify(organisation), { headers: headers })
-      .map(this.getLocationHeader);
-  }
-
   private getLocationHeader(res: Response): string {
     return res.headers.get('Location');
   }
