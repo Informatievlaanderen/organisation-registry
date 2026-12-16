@@ -49,64 +49,35 @@ public class OrganisationDetailCommandController : OrganisationRegistryCommandCo
     }
 
     /// <summary>Pas een organisatie aan.</summary>
+    /// <remarks>
+    /// Welke velden de gebruiker mag wijzigen hangt af van zijn rechten op deze organisatie:
+    /// alle velden (AlgemeenBeheerder; DecentraalBeheerder op de eigen organisatie die niet onder
+    /// Vlimpersbeheer valt), enkel de Vlimpers-velden (VlimpersBeheerder op een organisatie onder
+    /// Vlimpersbeheer) of enkel de overige velden (DecentraalBeheerder op de eigen organisatie onder
+    /// Vlimpersbeheer).
+    /// </remarks>
     /// <response code="200">Als de organisatie succesvol aangepast is.</response>
     /// <response code="400">Als de validatie voor de organisatie mislukt is.</response>
     [HttpPut("{id}")]
-    [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.CanManageOrganisation])]
+    [OrganisationRegistryAuthorize(RequiredPermissions = [
+        Permission.CanManageOrganisationInfoLimitedToVlimpers,
+        Permission.CanManageOrganisationInfoNotLimitedToVlimpers])]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Put(
         [FromRoute] Guid id,
         [FromBody] UpdateOrganisationInfoRequest message)
     {
+        // true: changes to fields the user may not edit are silently ignored.
+        // false: they are rejected with 400. Flip once the front-end disables those fields.
+        var isSilent = true;
+
         var internalMessage = new UpdateOrganisationInfoInternalRequest(id, message);
 
         if (!TryValidateModel(internalMessage))
             return BadRequest(ModelState);
 
-        await CommandSender.Send(UpdateOrganisationInfoRequestMapping.Map(internalMessage));
-
-        return OkWithLocationHeader(nameof(OrganisationDetailController), "GetById", new { id = internalMessage.OrganisationId });
-    }
-
-    /// <summary>Pas de organisatiegegevens aan die beperkt zijn tot Vlimpers.</summary>
-    /// <response code="200">Als de organisatie succesvol aangepast is.</response>
-    /// <response code="400">Als de validatie voor de organisatie mislukt is.</response>
-    [HttpPut("{id}/limitedtovlimpers")]
-    [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.CanManageOrganisationInfoLimitedToVlimpers])]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> Put(
-        [FromRoute] Guid id,
-        [FromBody] UpdateOrganisationInfoLimitedToVlimpersRequest message)
-    {
-        var internalMessage = new UpdateOrganisationInfoLimitedToVlimpersInternalRequest(id, message);
-
-        if (!TryValidateModel(internalMessage))
-            return BadRequest(ModelState);
-
-        await CommandSender.Send(UpdateOrganisationInfoLimitedToVlimpersRequestMapping.Map(internalMessage));
-
-        return OkWithLocationHeader(nameof(OrganisationDetailController), "GetById", new { id = internalMessage.OrganisationId });
-    }
-
-    /// <summary>Pas de organisatiegegevens aan die niet beperkt zijn tot Vlimpers.</summary>
-    /// <response code="200">Als de organisatie succesvol aangepast is.</response>
-    /// <response code="400">Als de validatie voor de organisatie mislukt is.</response>
-    [HttpPut("{id}/notlimitedtovlimpers")]
-    [OrganisationRegistryAuthorize(RequiredPermissions = [Permission.CanManageOrganisationInfoNotLimitedToVlimpers])]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> Put(
-        [FromRoute] Guid id,
-        [FromBody] UpdateOrganisationInfoNotLimitedToVlimpersRequest message)
-    {
-        var internalMessage = new UpdateOrganisationInfoNotLimitedToVlimpersInternalRequest(id, message);
-
-        if (!TryValidateModel(internalMessage))
-            return BadRequest(ModelState);
-
-        await CommandSender.Send(UpdateOrganisationInfoNotLimitedToVlimpersRequestMapping.Map(internalMessage));
+        await CommandSender.Send(UpdateOrganisationInfoRequestMapping.Map(internalMessage, isSilent));
 
         return OkWithLocationHeader(nameof(OrganisationDetailController), "GetById", new { id = internalMessage.OrganisationId });
     }

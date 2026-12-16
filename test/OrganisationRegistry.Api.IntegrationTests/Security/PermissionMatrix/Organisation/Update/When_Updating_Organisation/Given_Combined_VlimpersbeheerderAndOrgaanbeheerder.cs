@@ -1,4 +1,4 @@
-namespace OrganisationRegistry.Api.IntegrationTests.Security.PermissionMatrix.Organisation.Update.When_Updating_Organisation_Limited_To_Vlimpers;
+namespace OrganisationRegistry.Api.IntegrationTests.Security.PermissionMatrix.Organisation.Update.When_Updating_Organisation;
 
 using System;
 using System.Net;
@@ -80,8 +80,8 @@ public class Given_Combined_VlimpersbeheerderAndOrgaanbeheerder
     private async Task<HttpResponseMessage> UpdateOrganisation(HttpClient client, Guid organisationId)
         => await ApiFixture.Put(
             client,
-            $"/v1/organisations/{organisationId}/limitedtovlimpers",
-            new UpdateOrganisationInfoLimitedToVlimpersRequest
+            $"/v1/organisations/{organisationId}",
+            new UpdateOrganisationInfoRequest
             {
                 Name = _apiFixture.Fixture.Create<string>(),
                 ShortName = _apiFixture.Fixture.Create<string>(),

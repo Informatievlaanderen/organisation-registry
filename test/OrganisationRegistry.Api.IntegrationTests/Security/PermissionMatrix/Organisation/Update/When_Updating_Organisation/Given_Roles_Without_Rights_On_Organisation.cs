@@ -1,4 +1,4 @@
-namespace OrganisationRegistry.Api.IntegrationTests.Security.PermissionMatrix.Organisation.Update.When_Updating_Organisation_Not_Limited_To_Vlimpers;
+namespace OrganisationRegistry.Api.IntegrationTests.Security.PermissionMatrix.Organisation.Update.When_Updating_Organisation;
 
 using System;
 using System.Net;
@@ -9,15 +9,17 @@ using OrganisationRegistry.Api.Backoffice.Organisation.Detail;
 using Xunit;
 
 /// <summary>
-/// Rollen zonder <c>CanManageOrganisationInfoNotLimitedToVlimpers</c> mogen
-/// de niet-Vlimpers-voorbehouden velden niet aanpassen en krijgen 403 terug.
+/// Rollen zonder rechten op deze organisatie (een nieuwe organisatie, niet onder
+/// Vlimpersbeheer en niet de eigen organisatie) mogen de organisatiegegevens niet
+/// aanpassen en krijgen 403 terug. Voor VlimpersBeheerder en DecentraalBeheerder komt die 403 uit
+/// het domein (<c>OrganisationInfoPolicy</c>), voor de andere rollen al uit het endpoint.
 /// </summary>
 [Collection(ApiTestsCollection.Name)]
-public class Given_Roles_Without_CanManageOrganisationInfoNotLimitedToVlimpers
+public class Given_Roles_Without_Rights_On_Organisation
 {
     private readonly ApiFixture _apiFixture;
 
-    public Given_Roles_Without_CanManageOrganisationInfoNotLimitedToVlimpers(ApiFixture apiFixture)
+    public Given_Roles_Without_Rights_On_Organisation(ApiFixture apiFixture)
     {
         _apiFixture = apiFixture;
     }
@@ -26,6 +28,8 @@ public class Given_Roles_Without_CanManageOrganisationInfoNotLimitedToVlimpers
     [InlineData(ApiFixture.Backoffice.Regelgevingbeheerder)]
     [InlineData(ApiFixture.Backoffice.Orgaanbeheerder)]
     [InlineData(ApiFixture.Backoffice.Orafinbeheerder)]
+    [InlineData(ApiFixture.Backoffice.Vlimpersbeheerder)]
+    [InlineData(ApiFixture.Backoffice.Decentraalbeheerder)]
     [InlineData(ApiFixture.Backoffice.VoMedewerker)]
     public async Task Then_Returns_Forbidden(string role)
     {
@@ -36,11 +40,14 @@ public class Given_Roles_Without_CanManageOrganisationInfoNotLimitedToVlimpers
 
         using var response = await ApiFixture.Put(
             client,
-            $"/v1/organisations/{organisationId}/notlimitedtovlimpers",
-            new UpdateOrganisationInfoNotLimitedToVlimpersRequest
+            $"/v1/organisations/{organisationId}",
+            new UpdateOrganisationInfoRequest
             {
-                Description = _apiFixture.Fixture.Create<string>(),
+                Name = _apiFixture.Fixture.Create<string>(),
+                ShortName = _apiFixture.Fixture.Create<string>(),
                 ShowOnVlaamseOverheidSites = false,
+                ValidFrom = null,
+                ValidTo = null,
             });
 
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);

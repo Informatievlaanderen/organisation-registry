@@ -3,6 +3,7 @@ namespace OrganisationRegistry.Api.IntegrationTests.Security.PermissionMatrix.Or
 using System;
 using System.Net;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading.Tasks;
 using AutoFixture;
 using FluentAssertions;
@@ -12,13 +13,10 @@ using OrganisationRegistry.Infrastructure.Authorization;
 using Xunit;
 
 /// <summary>
-/// Matrixrij <b>Organisatie</b> — organisatiegegevens aanpassen — voor
-/// <see cref="Role.VlimpersBeheerder" />. VlimpersBeheerder houdt
-/// <see cref="Permission.CanManageOrganisation" /> niet (meer): het algemene
-/// <c>PUT /v1/organisations/{id}</c> endpoint is uitsluitend voor
-/// AlgemeenBeheerder/Developer. Dit blijft zo, zelfs voor een organisatie
-/// onder Vlimpersbeheer — hij moet het gesplitste <c>limitedtovlimpers</c>
-/// endpoint gebruiken.
+/// Matrixrij <b>Organisatie</b> — organisatiegegevens aanpassen via <c>PUT /v1/organisations/{id}</c> —
+/// voor <see cref="Role.VlimpersBeheerder" />: enkel de Vlimpers-velden (naam, korte naam, lidwoord,
+/// geldigheid, operationele geldigheid) en enkel op een organisatie onder Vlimpersbeheer. Wijzigingen
+/// aan de overige velden worden (voorlopig) stil genegeerd.
 /// </summary>
 [Collection(ApiTestsCollection.Name)]
 public class Given_Vlimpersbeheerder
@@ -31,25 +29,28 @@ public class Given_Vlimpersbeheerder
     }
 
     [Fact]
-    public async Task For_Vlimpersbeheerder_WithVlimpersManagedOrganisation_Then_Returns_Forbidden()
+    public async Task For_VlimpersManagedOrganisation_Then_Updates_Only_The_Vlimpers_Fields()
     {
         var organisationId = await CreateVlimpersManagedOrganisation();
-
+        var currentDescription = (await GetOrganisation(organisationId)).GetProperty("description").GetString();
         using var client = await _apiFixture.CreateBackofficeUserClientFor(ApiFixture.Backoffice.Vlimpersbeheerder);
+        var newName = _apiFixture.Fixture.Create<string>();
 
-        using var response = await UpdateOrganisation(client, organisationId);
+        using var response = await UpdateOrganisation(client, organisationId, newName, _apiFixture.Fixture.Create<string>());
 
-        response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        var organisation = await GetOrganisation(organisationId);
+        organisation.GetProperty("name").GetString().Should().Be(newName);
+        organisation.GetProperty("description").GetString().Should().Be(currentDescription);
     }
 
     [Fact]
-    public async Task For_Vlimpersbeheerder_WhenOrganisationNotUnderVlimpersManagement_Then_Returns_Forbidden()
+    public async Task For_OrganisationNotUnderVlimpersManagement_Then_Returns_Forbidden()
     {
         var organisationId = await CreateOrganisation();
-
         using var client = await _apiFixture.CreateBackofficeUserClientFor(ApiFixture.Backoffice.Vlimpersbeheerder);
 
-        using var response = await UpdateOrganisation(client, organisationId);
+        using var response = await UpdateOrganisation(client, organisationId, _apiFixture.Fixture.Create<string>(), null);
 
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
     }
@@ -75,16 +76,22 @@ public class Given_Vlimpersbeheerder
         return organisationId;
     }
 
-    private async Task<HttpResponseMessage> UpdateOrganisation(HttpClient client, Guid organisationId)
+    private async Task<JsonElement> GetOrganisation(Guid organisationId)
+    {
+        using var client = await _apiFixture.CreateAlgemeenbeheerderClient();
+        using var response = await ApiFixture.Get(client, $"/v1/organisations/{organisationId}");
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        return JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement.Clone();
+    }
+
+    private static async Task<HttpResponseMessage> UpdateOrganisation(HttpClient client, Guid organisationId, string name, string? description)
         => await ApiFixture.Put(
             client,
             $"/v1/organisations/{organisationId}",
             new UpdateOrganisationInfoRequest
             {
-                Name = _apiFixture.Fixture.Create<string>(),
-                ShortName = _apiFixture.Fixture.Create<string>(),
+                Name = name,
+                Description = description,
                 ShowOnVlaamseOverheidSites = false,
-                ValidFrom = null,
-                ValidTo = null,
             });
 }
