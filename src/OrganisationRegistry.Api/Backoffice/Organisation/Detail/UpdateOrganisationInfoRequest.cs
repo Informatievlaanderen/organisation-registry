@@ -59,7 +59,7 @@ public class UpdateOrganisationInfoRequestValidator : AbstractValidator<UpdateOr
 
 public static class UpdateOrganisationInfoRequestMapping
 {
-    public static UpdateOrganisationInfo Map(UpdateOrganisationInfoInternalRequest message)
+    public static UpdateOrganisationInfo Map(UpdateOrganisationInfoInternalRequest message, bool isSilent = false)
         => new(
             new OrganisationId(message.OrganisationId),
             message.Body.Name,
@@ -71,5 +71,6 @@ public static class UpdateOrganisationInfoRequestMapping
             new ValidFrom(message.Body.ValidFrom),
             new ValidTo(message.Body.ValidTo),
             new ValidFrom(message.Body.OperationalValidFrom),
-            new ValidTo(message.Body.OperationalValidTo));
+            new ValidTo(message.Body.OperationalValidTo),
+            isSilent);
 }

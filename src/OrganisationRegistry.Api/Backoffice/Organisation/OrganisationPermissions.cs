@@ -21,14 +21,8 @@ using OrganisationRegistry.Infrastructure.Authorization.Restrictions;
 public class OrganisationPermissions
 {
     /// <summary>
-    /// Whether the caller may edit at least one organisation-info field
-    /// (general <c>PUT /organisations/{id}</c>, or either of the split
-    /// <c>limitedtovlimpers</c> / <c>notlimitedtovlimpers</c> endpoints).
-    /// True when the caller holds any of <see cref="Permission.CanManageOrganisation"/>
-    /// (AlgemeenBeheerder/Developer), <see cref="Permission.CanManageOrganisationInfoLimitedToVlimpers"/>
-    /// (VlimpersBeheerder for organisations under Vlimpers management), or
-    /// <see cref="Permission.CanManageOrganisationInfoNotLimitedToVlimpers"/>
-    /// (DecentraalBeheerder for their own organisation).
+    /// Whether the caller may edit at least one organisation-info field via
+    /// <c>PUT /organisations/{id}</c> (<see cref="OrganisationInfoPolicy"/>).
     /// </summary>
     public bool CanEdit { get; }
 
@@ -169,17 +163,7 @@ public class OrganisationPermissions
             => user.IsSatisfiedFor(permission, contexts);
 
         var canEditOrganisation =
-            new OrganisationPolicy(Permission.CanManageOrganisation, ovoNumber, isUnderVlimpersManagement)
-                .Check(user)
-                .IsSuccessful
-            || new OrganisationPolicy(
-                    Permission.CanManageOrganisationInfoLimitedToVlimpers, ovoNumber, isUnderVlimpersManagement)
-                .Check(user)
-                .IsSuccessful
-            || new OrganisationPolicy(
-                    Permission.CanManageOrganisationInfoNotLimitedToVlimpers, ovoNumber, isUnderVlimpersManagement)
-                .Check(user)
-                .IsSuccessful;
+            new OrganisationInfoPolicy(ovoNumber, isUnderVlimpersManagement).Check(user).IsSuccessful;
 
         return new OrganisationPermissions(
             canEdit: canEditOrganisation,
