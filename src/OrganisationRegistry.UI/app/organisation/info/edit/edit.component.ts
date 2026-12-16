@@ -190,16 +190,12 @@ export class OrganisationInfoEditComponent implements OnInit, OnDestroy {
   }
 
   private getUpdateService(allowedOrganisationFieldsToUpdate: AllowedOrganisationFields) {
-    switch (allowedOrganisationFieldsToUpdate) {
-      case AllowedOrganisationFields.All:
-        return this.organisationService.update(this.organisationId, this.form.value);
-      case AllowedOrganisationFields.OnlyVlimpers:
-        return this.organisationService.updateInfoLimitedToVlimpers(this.organisationId, this.form.value)
-      case AllowedOrganisationFields.AllButVlimpers:
-        return this.organisationService.updateInfoNotLimitedToVlimpers(this.organisationId, this.form.value);
-      default:
-        console.error('User not allowed to update any fields')
-        break;
+    if (allowedOrganisationFieldsToUpdate === AllowedOrganisationFields.None) {
+      console.error('User not allowed to update any fields');
+      return;
     }
+
+    // The API decides per role which fields it applies; send disabled (unchanged) fields too.
+    return this.organisationService.update(this.organisationId, this.form.getRawValue());
   }
 }
