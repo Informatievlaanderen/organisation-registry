@@ -160,11 +160,7 @@ public static class UpdateHandlerExtensionMethods
                         .FirstOrDefault()));
 
     /// <summary>
-    /// Authorization for the general organisation info fields via the top-level
-    /// endpoint (<see cref="Permission.CanManageOrganisation"/>): AlgemeenBeheerder/
-    /// Developer only. VlimpersBeheerder and DecentraalBeheerder must use the split
-    /// endpoints/policies instead (<see cref="RequiresBeheerderForOrganisationLimitedToVlimpers"/>
-    /// and <see cref="RequiresBeheerderForOrganisationNotLimitedToVlimpers"/>).
+    /// Authorization on <see cref="Permission.CanManageOrganisation"/>: AlgemeenBeheerder/Developer only.
     /// </summary>
     public static UpdateHandler<Organisation> RequiresBeheerderForOrganisationButNotUnderVlimpersManagement(
         this UpdateHandler<Organisation> source)
@@ -175,13 +171,23 @@ public static class UpdateHandlerExtensionMethods
                 organisation.State.UnderVlimpersManagement));
 
     /// <summary>
+    /// Authorization for <c>UpdateOrganisationInfo</c>: the user may edit at least one group of
+    /// organisation-info fields, see <see cref="OrganisationInfoPolicy"/>.
+    /// </summary>
+    public static UpdateHandler<Organisation> RequiresBeheerderForOrganisationInfo(
+        this UpdateHandler<Organisation> source)
+        => source.WithPolicy(
+            organisation => new OrganisationInfoPolicy(
+                organisation.State.OvoNumber,
+                organisation.State.UnderVlimpersManagement));
+
+    /// <summary>
     /// Authorization for the four fields whose management is reserved to
     /// Vlimpers (<see cref="Permission.CanManageOrganisationInfoLimitedToVlimpers"/>):
     /// AlgemeenBeheerder/Developer unrestricted, VlimpersBeheerder only for
-    /// organisations currently under Vlimpers management. Unlike
-    /// <see cref="RequiresBeheerderForOrganisationButNotUnderVlimpersManagement"/>,
-    /// DecentraalBeheerder never passes this check, regardless of the
-    /// organisation's Vlimpers-management status or ownership.
+    /// organisations currently under Vlimpers management. DecentraalBeheerder never
+    /// passes this check; on their own organisation that is not under Vlimpers
+    /// management they change these fields via <see cref="RequiresBeheerderForOrganisationInfo"/>.
     /// </summary>
     public static UpdateHandler<Organisation> RequiresBeheerderForOrganisationLimitedToVlimpers(
         this UpdateHandler<Organisation> source)

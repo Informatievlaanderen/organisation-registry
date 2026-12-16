@@ -2,6 +2,8 @@ namespace OrganisationRegistry.UnitTests.Organisation.UpdateOrganisationInfo;
 
 using System;
 using System.Collections.Generic;
+using FluentAssertions;
+using System.Linq;
 using System.Threading.Tasks;
 using Handling.Authorization;
 using Infrastructure.Tests.Extensions.TestHelpers;
@@ -21,13 +23,9 @@ using Xunit;
 using Xunit.Abstractions;
 
 /// <summary>
-/// The general <c>PUT /organisations/{id}</c> endpoint
-/// (<see cref="UpdateOrganisationCommandHandler"/>, gated by
-/// <see cref="Permission.CanManageOrganisation"/>) is exclusively for
-/// AlgemeenBeheerder/Developer. VlimpersBeheerder never holds this
-/// permission, even for organisations under Vlimpers management — they must
-/// use the split <c>limitedtovlimpers</c> endpoint instead
-/// (<see cref="Permission.CanManageOrganisationInfoLimitedToVlimpers"/>).
+/// VlimpersBeheerder may only update the Vlimpers fields, and only of an organisation under
+/// Vlimpers management (<see cref="OrganisationInfoPolicy"/>). Changes to the other fields are
+/// ignored (silent) or rejected (strict).
 /// </summary>
 public class WhenTryingToUpdateAnOrgAsVlimpersBeheerder :
     Specification<UpdateOrganisationCommandHandler, UpdateOrganisationInfo>
@@ -56,18 +54,22 @@ public class WhenTryingToUpdateAnOrgAsVlimpersBeheerder :
             .Build();
     }
 
-    private IEvent[] Events
-        => new IEvent[]
+    private IEvent[] Events(bool underVlimpersManagement = true)
+    {
+        var events = new List<IEvent>
         {
             new OrganisationCreatedBuilder(new SequentialOvoNumberGenerator())
                 .WithId(new OrganisationId(_organisationId))
                 .WithValidity(null, null)
                 .Build(),
             new OrganisationBecameActive(_organisationId),
-            new OrganisationPlacedUnderVlimpersManagement(_organisationId),
         };
+        if (underVlimpersManagement)
+            events.Add(new OrganisationPlacedUnderVlimpersManagement(_organisationId));
+        return events.ToArray();
+    }
 
-    private UpdateOrganisationInfo UpdateOrganisationInfoCommand
+    private UpdateOrganisationInfo UpdateOrganisationInfoCommand(bool isSilent = false)
         => new(
             new OrganisationId(_organisationId),
             "Test",
@@ -79,18 +81,36 @@ public class WhenTryingToUpdateAnOrgAsVlimpersBeheerder :
             new ValidFrom(_yesterday),
             new ValidTo(_yesterday),
             new ValidFrom(),
-            new ValidTo());
+            new ValidTo(),
+            isSilent);
 
     [Fact]
-    public async Task ThrowsAnException_EvenIfOrganisationIsUnderVlimpersManagement()
+    public async Task UnderVlimpersManagement_Silent_UpdatesOnlyTheVlimpersFields()
     {
-        await Given(Events).When(UpdateOrganisationInfoCommand, VlimpersBeheerderUser())
-            .ThenThrows<InsufficientRights<OrganisationPolicy>>();
+        await Given(Events()).When(UpdateOrganisationInfoCommand(isSilent: true), VlimpersBeheerderUser()).Then();
+
+        PublishedEvents.Select(e => e.Name).Should()
+            .Contain(typeof(OrganisationNameUpdated).AssemblyQualifiedName)
+            .And.NotContain(typeof(OrganisationDescriptionUpdated).AssemblyQualifiedName);
+    }
+
+    [Fact]
+    public async Task UnderVlimpersManagement_Strict_RejectsAChangedDescription()
+    {
+        await Given(Events()).When(UpdateOrganisationInfoCommand(), VlimpersBeheerderUser())
+            .ThenThrows<UserCannotChangeOrganisationFields>();
+    }
+
+    [Fact]
+    public async Task NotUnderVlimpersManagement_ThrowsAnException()
+    {
+        await Given(Events(underVlimpersManagement: false)).When(UpdateOrganisationInfoCommand(), VlimpersBeheerderUser())
+            .ThenThrows<InsufficientRights<OrganisationInfoPolicy>>();
     }
 
     [Fact]
     public async Task AsNonVlimpersUserItThrowsAnException()
     {
-        await Given(Events).When(UpdateOrganisationInfoCommand, TestUser.User).ThenThrows<InsufficientRights<OrganisationPolicy>>();
+        await Given(Events()).When(UpdateOrganisationInfoCommand(), TestUser.User).ThenThrows<InsufficientRights<OrganisationInfoPolicy>>();
     }
 }
