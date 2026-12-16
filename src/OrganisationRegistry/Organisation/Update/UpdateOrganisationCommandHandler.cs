@@ -3,6 +3,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Handling;
+using Handling.Authorization;
 using Infrastructure.Commands;
 using Infrastructure.Domain;
 using Microsoft.Extensions.Logging;
@@ -24,29 +25,71 @@ public class UpdateOrganisationCommandHandler:
 
     public Task Handle(ICommandEnvelope<UpdateOrganisationInfo> envelope)
         => UpdateHandler<Organisation>.For(envelope.Command, envelope.User, Session)
-            .RequiresBeheerderForOrganisationButNotUnderVlimpersManagement()
+            .RequiresBeheerderForOrganisationInfo()
             .Handle(
                 session =>
                 {
-                    var organisation = session.Get<Organisation>(envelope.Command.OrganisationId);
+                    var command = envelope.Command;
+                    var organisation = session.Get<Organisation>(command.OrganisationId);
                     organisation.ThrowIfTerminated(envelope.User);
 
-                    var purposes = envelope.Command
-                        .Purposes
+                    var purposes = command.Purposes
                         .Select(purposeId => session.Get<Purpose>(purposeId))
                         .ToList();
+                    var validity = new Period(new ValidFrom(command.ValidFrom), new ValidTo(command.ValidTo));
+                    var operationalValidity = new Period(
+                        new ValidFrom(command.OperationalValidFrom),
+                        new ValidTo(command.OperationalValidTo));
 
-                    organisation.UpdateInfo(
-                        envelope.Command.Name,
-                        envelope.Command.Article,
-                        envelope.Command.Description,
-                        envelope.Command.ShortName,
-                        purposes,
-                        envelope.Command.ShowOnVlaamseOverheidSites,
-                        new Period(new ValidFrom(envelope.Command.ValidFrom), new ValidTo(envelope.Command.ValidTo)),
-                        new Period(
-                            new ValidFrom(envelope.Command.OperationalValidFrom),
-                            new ValidTo(envelope.Command.OperationalValidTo)),
-                        _dateTimeProvider);
+                    var policy = new OrganisationInfoPolicy(
+                        organisation.State.OvoNumber,
+                        organisation.State.UnderVlimpersManagement);
+                    var canEditVlimpersFields = policy.CanEditVlimpersFields(envelope.User);
+                    var canEditOtherFields = policy.CanEditOtherFields(envelope.User);
+
+                    if (canEditVlimpersFields && canEditOtherFields)
+                    {
+                        organisation.UpdateInfo(
+                            command.Name,
+                            command.Article,
+                            command.Description,
+                            command.ShortName,
+                            purposes,
+                            command.ShowOnVlaamseOverheidSites,
+                            validity,
+                            operationalValidity,
+                            _dateTimeProvider);
+                    }
+                    else if (canEditVlimpersFields)
+                    {
+                        if (!command.IsSilent)
+                            organisation.ThrowIfNonVlimpersFieldsChanged(
+                                command.Description,
+                                purposes,
+                                command.ShowOnVlaamseOverheidSites);
+
+                        organisation.UpdateVlimpersOrganisationInfo(
+                            command.Article,
+                            command.Name,
+                            command.ShortName,
+                            validity,
+                            operationalValidity,
+                            _dateTimeProvider);
+                    }
+                    else
+                    {
+                        if (!command.IsSilent)
+                            organisation.ThrowIfVlimpersFieldsChanged(
+                                command.Name,
+                                command.Article,
+                                command.ShortName,
+                                validity,
+                                operationalValidity);
+
+                        organisation.UpdateInfoNotLimitedByVlimpers(
+                            command.Description,
+                            purposes,
+                            command.ShowOnVlaamseOverheidSites);
+                    }
                 });
 }

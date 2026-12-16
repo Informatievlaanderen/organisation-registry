@@ -18,6 +18,12 @@ public class UpdateOrganisationInfo : BaseCommand<OrganisationId>
     public ValidTo OperationalValidTo { get; }
     public bool ShowOnVlaamseOverheidSites { get; }
 
+    /// <summary>
+    /// What to do with changes to fields the user may not edit (see <c>OrganisationInfoPolicy</c>):
+    /// true ignores them, false rejects the command (<see cref="Exceptions.UserCannotChangeOrganisationFields"/>).
+    /// </summary>
+    public bool IsSilent { get; }
+
     public UpdateOrganisationInfo(OrganisationId organisationId,
         string name,
         Article article,
@@ -28,7 +34,8 @@ public class UpdateOrganisationInfo : BaseCommand<OrganisationId>
         ValidFrom validFrom,
         ValidTo validTo,
         ValidFrom operationalValidFrom,
-        ValidTo operationalValidTo)
+        ValidTo operationalValidTo,
+        bool isSilent = false)
     {
         Id = organisationId;
 
@@ -42,5 +49,6 @@ public class UpdateOrganisationInfo : BaseCommand<OrganisationId>
         ValidTo = validTo;
         OperationalValidFrom = operationalValidFrom;
         OperationalValidTo = operationalValidTo;
+        IsSilent = isSilent;
     }
 }

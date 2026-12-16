@@ -341,6 +341,38 @@ public partial class Organisation : AggregateRoot
             ? !oldDescription.Equals(newDescription)
             : maybeOldDescription is { } || maybeNewDescription is { };
 
+    public void ThrowIfVlimpersFieldsChanged(
+        string name,
+        Article article,
+        string? shortName,
+        Period validity,
+        Period operationalValidity)
+    {
+        var changed = new List<string>();
+        if (!string.Equals(name, State.Name)) changed.Add("name");
+        if (!string.Equals(shortName, State.ShortName)) changed.Add("shortName");
+        if (!string.Equals(article, State.Article)) changed.Add("article");
+        if (!validity.Equals(State.Validity)) changed.Add("validFrom/validTo");
+        if (!operationalValidity.Equals(State.OperationalValidity)) changed.Add("operationalValidFrom/operationalValidTo");
+
+        if (changed.Any())
+            throw new UserCannotChangeOrganisationFields(changed);
+    }
+
+    public void ThrowIfNonVlimpersFieldsChanged(
+        string? description,
+        IEnumerable<Purpose> purposes,
+        bool showOnVlaamseOverheidSites)
+    {
+        var changed = new List<string>();
+        if (IsDifferent(State.Description, description)) changed.Add("description");
+        if (!purposes.Select(x => new Events.Purpose(x.Id, x.Name)).SequenceEqual(_purposes)) changed.Add("purposeIds");
+        if (!showOnVlaamseOverheidSites.Equals(State.ShowOnVlaamseOverheidSites)) changed.Add("showOnVlaamseOverheidSites");
+
+        if (changed.Any())
+            throw new UserCannotChangeOrganisationFields(changed);
+    }
+
     public void UpdateVlimpersOrganisationInfo(
         Article article,
         string name,

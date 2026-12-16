@@ -24,41 +24,32 @@ public enum Permission
     CanManageParent,
 
     /// <summary>
-    /// Manage the general organisation info fields via the top-level
-    /// <c>PUT /organisations/{id}</c> endpoint (<c>UpdateOrganisationCommandHandler</c>).
-    /// Unrestricted-only: held only by AlgemeenBeheerder/Developer. VlimpersBeheerder
-    /// and DecentraalBeheerder must use the split endpoints instead
-    /// (<see cref="CanManageOrganisationInfoLimitedToVlimpers"/> and
-    /// <see cref="CanManageOrganisationInfoNotLimitedToVlimpers"/> respectively).
+    /// Unrestricted organisation beheer: held only by AlgemeenBeheerder/Developer, never as a
+    /// restricted grant. Several checks only look at whether it is held (e.g. updating a terminated
+    /// organisation, seeing all delegations), so a restricted grant would leak those rights.
+    /// Editing organisation info is gated by <see cref="CanManageOrganisationInfoLimitedToVlimpers"/>
+    /// and <see cref="CanManageOrganisationInfoNotLimitedToVlimpers"/>.
     /// </summary>
     CanManageOrganisation,
 
     /// <summary>
-    /// Edit the four organisation fields whose management is reserved to
-    /// Vlimpers (<c>UpdateOrganisationInfoLimitedToVlimpersCommandHandler</c>:
-    /// formele naam, formele korte naam, lidwoord, operationele geldigheid).
-    /// Distinct from <see cref="CanManageOrganisation"/> (the general endpoint,
-    /// only held by AlgemeenBeheerder/Developer) and from
-    /// <see cref="CanManageOrganisationInfoNotLimitedToVlimpers"/> (every other
-    /// organisation field): granted unrestricted to AlgemeenBeheerder/Developer,
-    /// restricted to organisations under Vlimpers management for VlimpersBeheerder,
-    /// and <em>never</em> granted to DecentraalBeheerder — DecentraalBeheerder must
-    /// not be able to touch these four fields on any organisation, Vlimpers-managed
-    /// or not.
+    /// Edit the organisation fields reserved to Vlimpers when the organisation is under
+    /// Vlimpers management: naam, korte naam, lidwoord, geldigheid, operationele geldigheid
+    /// (<c>UpdateOrganisationInfoLimitedToVlimpers</c>). Unrestricted for
+    /// AlgemeenBeheerder/Developer, restricted to organisations under Vlimpers management
+    /// for VlimpersBeheerder. DecentraalBeheerder never holds it: on their own organisation
+    /// that is not under Vlimpers management they change these fields through
+    /// <c>UpdateOrganisationInfo</c> (<c>OrganisationInfoPolicy</c>).
     /// </summary>
     CanManageOrganisationInfoLimitedToVlimpers,
 
     /// <summary>
-    /// Edit the organisation info fields <em>not</em> reserved to Vlimpers
-    /// (<c>UpdateOrganisationInfoNotLimitedToVlimpersCommandHandler</c>: description,
-    /// doelstellingen/purposes, tonen op Vlaamse overheid sites). Distinct from
-    /// <see cref="CanManageOrganisation"/> (the general <c>PUT /organisations/{id}</c>
-    /// endpoint, which also covers the four Vlimpers-reserved fields and is only
-    /// held by AlgemeenBeheerder/Developer): granted unrestricted to
-    /// AlgemeenBeheerder/Developer, and restricted to DecentraalBeheerder for
-    /// their own organisation via <see cref="OrganisationRegistry.Infrastructure.Authorization.Restrictions.DecentraalOrganisationRestriction"/>
-    /// — regardless of Vlimpers-management status, since these fields are never
-    /// Vlimpers-reserved. VlimpersBeheerder never holds this permission.
+    /// Edit the organisation fields never reserved to Vlimpers: description,
+    /// doelstellingen/purposes, tonen op Vlaamse overheid sites
+    /// (<c>UpdateOrganisationInfoNotLimitedToVlimpers</c>). Unrestricted for
+    /// AlgemeenBeheerder/Developer, restricted to their own organisation for
+    /// DecentraalBeheerder (regardless of Vlimpers management). VlimpersBeheerder never
+    /// holds it.
     /// </summary>
     CanManageOrganisationInfoNotLimitedToVlimpers,
 
