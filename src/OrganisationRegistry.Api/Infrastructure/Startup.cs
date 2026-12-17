@@ -38,6 +38,7 @@ using Microsoft.FeatureManagement;
 using OrganisationRegistry.Configuration.Database;
 using OrganisationRegistry.Configuration.Database.Configuration;
 using Microsoft.Net.Http.Headers;
+using OrganisationRegistry.Api.Infrastructure.Validation;
 using Microsoft.OpenApi;
 using Newtonsoft.Json;
 using OpenTelemetry.Extensions;
@@ -409,6 +410,9 @@ public class Startup
                         },
                     },
                 });
+
+        // After ConfigureDefaultForApi: it registers MVC, whose model validator this wraps.
+        services.AddFluentValidationToModelValidation(typeof(Startup).Assembly);
 
         services.AddOpenTelemetry(
             builder => builder

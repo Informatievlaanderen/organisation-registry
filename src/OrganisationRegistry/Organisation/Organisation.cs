@@ -1368,6 +1368,10 @@ public partial class Organisation : AggregateRoot
         LocationSource source,
         IDateTimeProvider dateTimeProvider)
     {
+        // An empty id makes a location the projections skip (invisible), yet it still blocks the period and the main location.
+        if (organisationLocationId == Guid.Empty)
+            throw new OrganisationLocationIdRequired();
+
         var organisationLocation =
             new OrganisationLocation(
                 organisationLocationId,

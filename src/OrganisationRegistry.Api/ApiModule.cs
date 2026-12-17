@@ -1,5 +1,6 @@
 namespace OrganisationRegistry.Api;
 
+using OrganisationRegistry.Api.Infrastructure.Validation;
 using System;
 using System.Linq;
 using System.Reflection;
@@ -58,6 +59,8 @@ public class ApiModule : Module
         builder
             .RegisterAssemblyTypes(typeof(OrganisationRegistryApiAssemblyTokenClass).GetTypeInfo().Assembly)
             .Where(t => !t.GetInterfaces().Any(i => i == typeof(IHostedService)))
+            // Registered with its factory by AddFluentValidationToModelValidation (Startup); the scan would override that.
+            .Where(t => t != typeof(FluentValidationObjectModelValidator))
             .AsImplementedInterfaces();
 
         builder.RegisterType<ProblemDetailsHelper>()

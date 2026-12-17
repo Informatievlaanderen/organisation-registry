@@ -35,9 +35,7 @@ public class OrganisationLocationListQueryResult
         string? locationTypeName,
         DateTime? validFrom,
         DateTime? validTo,
-        Guid organisationId,
         string ovoNumber,
-        IMemoryCaches memoryCaches,
         IUser user)
     {
         OrganisationLocationId = organisationLocationId;
@@ -49,13 +47,8 @@ public class OrganisationLocationListQueryResult
         ValidTo = validTo;
 
         IsActive = new Period(new ValidFrom(validFrom), new ValidTo(validTo)).OverlapsWith(DateTime.Today);
-        IsEditable =
-            new OrganisationPolicy(
-                    Permission.CanManageOrganisation,
-                    ovoNumber,
-                    memoryCaches.UnderVlimpersManagement.Contains(organisationId))
-                .Check(user)
-                .IsSuccessful;
+        // Same policy as the add/update/delete handlers, so the list never disagrees with the API.
+        IsEditable = new LocationPolicy(ovoNumber).Check(user).IsSuccessful;
     }
 }
 
@@ -77,9 +70,7 @@ public class OrganisationLocationListQuery : Query<OrganisationLocationListItem,
             x.LocationTypeName,
             x.ValidFrom,
             x.ValidTo,
-            x.OrganisationId,
             _memoryCaches.OvoNumbers[x.OrganisationId],
-            _memoryCaches,
             _user);
 
     public OrganisationLocationListQuery(OrganisationRegistryContext context, IMemoryCaches memoryCaches, Guid organisationId, IUser user)
