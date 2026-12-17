@@ -1,3 +1,10 @@
+## [1.348.6](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.5...v1.348.6) (2026-12-17)
+
+
+### Bug Fixes
+
+* **or-3906:** restore pre role-based rights for daughters and parents ([b7fdcd1](https://github.com/informatievlaanderen/organisation-registry/commit/b7fdcd191d149750f4a7bcac64ba74b459bf5216))
+
 ## [1.348.5](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.4...v1.348.5) (2026-12-17)
 
 
