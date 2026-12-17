@@ -240,13 +240,10 @@ public class KboOrganisationCommandHandlers :
 
     public async Task Handle(ICommandEnvelope<CreateOrganisationFromKbo> envelope)
     {
-        var command = envelope.Command;
-
-        var handler = command.ParentOrganisationId is { } parentOrganisationId
-            ? Handler.For(envelope.User, Session).WithChildPolicy(Session.Get<Organisation>(parentOrganisationId))
-            : Handler.For(envelope.User, Session).RequiresPermission(Permission.CanCreateOrganisations);
-
-        await handler.Handle(async _ => await CreateFromKbo(command, envelope.User));
+        // Creating from KBO, also as a daughter, stays with CanCreateOrganisations (Algemeen beheerder), as before role-based authz.
+        await Handler.For(envelope.User, Session)
+            .RequiresPermission(Permission.CanCreateOrganisations)
+            .Handle(async _ => await CreateFromKbo(envelope.Command, envelope.User));
     }
 
     private async Task CreateFromKbo(CreateOrganisationFromKbo command, IUser user)

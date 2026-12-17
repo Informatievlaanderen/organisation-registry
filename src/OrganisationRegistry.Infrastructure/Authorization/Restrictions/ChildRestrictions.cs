@@ -8,9 +8,8 @@ namespace OrganisationRegistry.Infrastructure.Authorization.Restrictions;
 /// <c>Permission.CanManageChildren.RestrictedTo(ChildRestrictions.UnderVlimpersManagement)</c>.
 ///
 /// A VlimpersBeheerder may manage the parent/child structure of an organisation
-/// that is under Vlimpers management. A DecentraalBeheerder's grants use
-/// <see cref="DecentraalOrganisationRestriction"/> directly: their own organisation
-/// (or one in their scope), regardless of Vlimpers management.
+/// that is under Vlimpers management. A DecentraalBeheerder may manage it for their own
+/// organisation (or one in their scope) that is not under Vlimpers management.
 /// </summary>
 public static class ChildRestrictions
 {
@@ -19,4 +18,12 @@ public static class ChildRestrictions
     /// </summary>
     public static IRestriction UnderVlimpersManagement
         => RequireUnderVlimpersManagementRestriction.Instance;
+
+    /// <summary>
+    /// (Vo)DecentraalBeheerder grant: own organisation (or one in their scope) that is not under Vlimpers management.
+    /// </summary>
+    public static IRestriction DecentraalNotUnderVlimpersManagement
+        => new CompositeAndRestriction(
+            DecentraalOrganisationRestriction.Instance,
+            RequireNotUnderVlimpersManagementRestriction.Instance);
 }

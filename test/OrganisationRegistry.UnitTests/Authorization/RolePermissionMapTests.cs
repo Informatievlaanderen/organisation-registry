@@ -633,43 +633,41 @@ public class RolePermissionMapTests
             .Should().BeFalse();
     }
 
-    [Fact]
-    public void For_config_DecentraalBeheerder_grants_CanManageChildren_only_for_own_organisation_regardless_of_vlimpers()
+    [Theory]
+    [InlineData(Role.DecentraalBeheerder, Permission.CanManageChildren)]
+    [InlineData(Role.DecentraalBeheerder, Permission.CanManageParent)]
+    [InlineData(Role.VoDecentraalBeheerder, Permission.CanManageChildren)]
+    [InlineData(Role.VoDecentraalBeheerder, Permission.CanManageParent)]
+    public void For_config_DecentraalBeheerder_grants_parent_child_structure_only_for_own_organisation_not_under_vlimpers(
+        Role role,
+        Permission permission)
     {
         var ownOvoNumber = "OVO123456";
         var otherOvoNumber = "OVO654321";
         var config = new OrganisationRegistryConfigurationStub();
 
         var user = new UserBuilder()
-            .AddRoles(Role.DecentraalBeheerder)
+            .AddRoles(role)
             .AddOrganisations(ownOvoNumber)
             .Build();
 
-        var set = RolePermissionMap.For(new[] { Role.DecentraalBeheerder }, config);
+        var set = RolePermissionMap.For(new[] { role }, config);
+
+        bool IsSatisfiedFor(string ovoNumber, bool isUnderVlimpersManagement)
+            => set.IsSatisfiedFor(
+                permission,
+                new UserContext(user),
+                new OrganisationContext.ByOvoNumber(ovoNumber),
+                new VlimpersManagementContext(isUnderVlimpersManagement));
 
         // Own organisation, not under Vlimpers management -> allowed.
-        set.IsSatisfiedFor(
-                Permission.CanManageChildren,
-                new UserContext(user),
-                new OrganisationContext.ByOvoNumber(ownOvoNumber),
-                new VlimpersManagementContext(IsUnderVlimpersManagement: false))
-            .Should().BeTrue();
+        IsSatisfiedFor(ownOvoNumber, isUnderVlimpersManagement: false).Should().BeTrue();
 
-        // Own organisation under Vlimpers management -> still allowed.
-        set.IsSatisfiedFor(
-                Permission.CanManageChildren,
-                new UserContext(user),
-                new OrganisationContext.ByOvoNumber(ownOvoNumber),
-                new VlimpersManagementContext(IsUnderVlimpersManagement: true))
-            .Should().BeTrue();
+        // Own organisation under Vlimpers management -> VlimpersBeheerder only, as before role-based authz.
+        IsSatisfiedFor(ownOvoNumber, isUnderVlimpersManagement: true).Should().BeFalse();
 
         // Other organisation -> outside scope.
-        set.IsSatisfiedFor(
-                Permission.CanManageChildren,
-                new UserContext(user),
-                new OrganisationContext.ByOvoNumber(otherOvoNumber),
-                new VlimpersManagementContext(IsUnderVlimpersManagement: false))
-            .Should().BeFalse();
+        IsSatisfiedFor(otherOvoNumber, isUnderVlimpersManagement: false).Should().BeFalse();
     }
 
 

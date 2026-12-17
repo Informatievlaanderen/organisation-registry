@@ -382,12 +382,12 @@ public static class RolePermissionMap
             // status — these fields are never Vlimpers-reserved.
             Permission.CanManageOrganisationInfoNotLimitedToVlimpers.RestrictedTo(
                 DecentraalOrganisationRestriction.Instance),
-            // The parent/child structure of their own organisation may be
-            // managed regardless of Vlimpers-management status.
+            // The parent/child structure of their own organisation, but not when it is
+            // under Vlimpers management: that belongs to VlimpersBeheerder (as before role-based authz).
             Permission.CanManageChildren.RestrictedTo(
-                DecentraalOrganisationRestriction.Instance),
+                ChildRestrictions.DecentraalNotUnderVlimpersManagement),
             Permission.CanManageParent.RestrictedTo(
-                DecentraalOrganisationRestriction.Instance),
+                ChildRestrictions.DecentraalNotUnderVlimpersManagement),
             Permission.CanManageFunctions.RestrictedTo(
                 DecentraalOrganisationRestriction.Instance),
             Permission.CanManageLocations.RestrictedTo(
