@@ -63,9 +63,8 @@ public class RegisterBodyRequestValidator : AbstractValidator<RegisterBodyReques
             .When(x => x.FormalValidFrom.HasValue)
             .WithMessage("Formal Valid To must be greater than or equal to Formal Valid From.");
 
-        RuleFor(x => x.OrganisationId)
-            .NotEmpty()
-            .WithMessage("Organisation Id is required.");
+        // ponytail: no OrganisationId rule. A body without organisation is allowed for unrestricted grants;
+        // RegisterBodyPolicy refuses it for a restricted (decentraal) grant.
     }
 }
 
