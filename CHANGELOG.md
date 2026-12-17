@@ -1,3 +1,12 @@
+## [1.348.5](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.4...v1.348.5) (2026-12-17)
+
+
+### Bug Fixes
+
+* allow removing several organisation locations without id ([863f74a](https://github.com/informatievlaanderen/organisation-registry/commit/863f74ab6fac476346361c7fd5229fcdded0dbf9))
+* **or-3905:** allow registering a body without organisation again ([2ec0dfe](https://github.com/informatievlaanderen/organisation-registry/commit/2ec0dfe166a465e95a3a4e4b4f65a35cc7af5a0c))
+* **or-3905:** run FluentValidation request validators again ([d52b1c5](https://github.com/informatievlaanderen/organisation-registry/commit/d52b1c5ca5c5481d29c49bc64cd54d7d3396cbe6))
+
 ## [1.348.4](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.3...v1.348.4) (2026-12-17)
 
 
