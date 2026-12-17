@@ -1,3 +1,12 @@
+## [1.348.4](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.3...v1.348.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* **or-3881:** decide editable organisation info fields per role in UpdateOrganisationInfo ([5b2bd66](https://github.com/informatievlaanderen/organisation-registry/commit/5b2bd669c8373b5a12b02ca8486844d7ec71b64a))
+* **or-3881:** legacy UI sends organisation info updates to PUT /organisations/{id} ([53b217e](https://github.com/informatievlaanderen/organisation-registry/commit/53b217e1e0cf581c5066be0ba6bfdbaed0d09255))
+* **or-3881:** merge organisation info PUT endpoints into PUT /organisations/{id} ([5c5122a](https://github.com/informatievlaanderen/organisation-registry/commit/5c5122addc9917fe37f6c4498b46c3bfb7077f24))
+
 ## [1.348.3](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.2...v1.348.3) (2026-12-15)
 
 
