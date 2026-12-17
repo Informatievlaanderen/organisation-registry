@@ -13,6 +13,7 @@ using Microsoft.Extensions.Logging;
 using Moq;
 using OrganisationClassification.Events;
 using OrganisationClassificationType.Events;
+using OrganisationRegistry.Infrastructure.Authorization;
 using OrganisationRegistry.Infrastructure.Domain;
 using OrganisationRegistry.Infrastructure.Events;
 using OrganisationRegistry.Organisation;
@@ -165,6 +166,22 @@ public class CreateOrganisationFromKboTests: Specification<KboOrganisationComman
             }),
             new KboOrganisationClassificationRetrieverStub("Some Legal Code", _organisationClassificationId),
             new KboLocationRetrieverStub(address => address.Street == "Waregemsestraat" ? _locationId : null));
+
+    [Fact]
+    public async Task ADecentraalBeheerderOfTheParentCannotCreateAKboDaughter()
+    {
+        // Creating from KBO, also as a daughter, is for the Algemeen beheerder only (as before role-based authz).
+        var decentraalBeheerderOfParent = new UserBuilder()
+            .AsDecentraalBeheerder()
+            .AddOrganisations("OVO001234")
+            .WithPermissions(RolePermissionMap.For(new[] { Role.DecentraalBeheerder }, _organisationRegistryConfigurationStub))
+            .Build();
+
+        (await Given(Events)
+                .When(CreateOrganisationFromKboCommand, decentraalBeheerderOfParent)
+                .ThenThrows<DomainException>())
+            .WithMessage("U heeft onvoldoende rechten voor deze actie.*");
+    }
 
     [Fact]
     public async Task CreatesTheMissingLocationsOnceBeforeCreatingTheOrganisation()

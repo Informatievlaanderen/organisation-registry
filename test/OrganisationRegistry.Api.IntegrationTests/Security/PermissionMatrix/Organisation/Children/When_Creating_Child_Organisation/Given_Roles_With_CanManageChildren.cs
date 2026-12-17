@@ -19,8 +19,8 @@ using Xunit;
 ///
 /// AlgemeenBeheerder bezit deze permissie ongerestricteerd. Een
 /// DecentraalBeheerder bezit ze enkel als restricted grant: uitsluitend voor de
-/// eigen organisatie (of een organisatie in scope), ongeacht Vlimpersbeheer
-/// (zie <c>Given_Decentraalbeheerder_For_Own_Vlimpers_Managed_Organisation</c>).
+/// eigen organisatie (of een organisatie in scope) die niet onder Vlimpersbeheer
+/// staat; die laatste horen bij de VlimpersBeheerder (zoals vóór de rolgebaseerde autorisatie).
 /// </summary>
 [Collection(ApiTestsCollection.Name)]
 public class Given_Roles_With_CanManageChildren
