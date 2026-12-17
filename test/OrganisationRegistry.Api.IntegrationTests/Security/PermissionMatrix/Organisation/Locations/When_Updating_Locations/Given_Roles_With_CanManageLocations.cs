@@ -1,8 +1,10 @@
 namespace OrganisationRegistry.Api.IntegrationTests.Security.PermissionMatrix.Organisation.Locations.When_Updating_Locations;
 
 using System;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading.Tasks;
 using AutoFixture;
 using FluentAssertions;
@@ -44,6 +46,23 @@ public class Given_Roles_With_CanManageLocations
         var response = await UpdateLocation(client, organisationId, entityId);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task For_Decentraalbeheerder_WithOwnOrganisation_Then_List_Marks_Location_Editable()
+    {
+        var client = await _apiFixture.CreateDynamicClient(ApiFixture.Backoffice.Decentraalbeheerder);
+
+        var organisationId = _apiFixture.DecentraalbeheerderOrganisationId;
+        var entityId = await AddLocation(client, organisationId);
+
+        var response = await ApiFixture.Get(client, $"/v1/organisations/{organisationId}/locations");
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        var location = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement
+            .EnumerateArray()
+            .Single(x => x.GetProperty("organisationLocationId").GetGuid() == entityId);
+        location.GetProperty("isEditable").GetBoolean().Should().BeTrue();
     }
 
     [Fact]
