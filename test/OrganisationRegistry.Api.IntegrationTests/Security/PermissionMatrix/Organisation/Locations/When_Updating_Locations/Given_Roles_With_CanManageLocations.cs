@@ -54,7 +54,17 @@ public class Given_Roles_With_CanManageLocations
         var client = await _apiFixture.CreateDynamicClient(ApiFixture.Backoffice.Decentraalbeheerder);
 
         var organisationId = _apiFixture.DecentraalbeheerderOrganisationId;
-        var entityId = await AddLocation(client, organisationId);
+        var entityId = _apiFixture.Fixture.Create<Guid>();
+        using var addResponse = await ApiFixture.Post(
+            client,
+            $"/v1/organisations/{organisationId}/locations",
+            new AddOrganisationLocationRequest
+            {
+                OrganisationLocationId = entityId,
+                LocationId = await _apiFixture.Create.Location(),
+                IsMainLocation = false,
+            });
+        addResponse.StatusCode.Should().Be(HttpStatusCode.Created, await addResponse.Content.ReadAsStringAsync());
 
         var response = await ApiFixture.Get(client, $"/v1/organisations/{organisationId}/locations");
 
@@ -62,7 +72,15 @@ public class Given_Roles_With_CanManageLocations
         var location = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement
             .EnumerateArray()
             .Single(x => x.GetProperty("organisationLocationId").GetGuid() == entityId);
-        location.GetProperty("isEditable").GetBoolean().Should().BeTrue();
+
+        // ponytail: diagnostic for a CI-only failure; drop the reason once the cause is known.
+        using var security = await ApiFixture.Get(client, "/v1/security");
+        using var organisation = await ApiFixture.Get(client, $"/v1/organisations/{organisationId}");
+        location.GetProperty("isEditable").GetBoolean().Should().BeTrue(
+            "the decentraalbeheerder manages organisation {0}. Organisation: {1}. Security: {2}",
+            organisationId,
+            await organisation.Content.ReadAsStringAsync(),
+            await security.Content.ReadAsStringAsync());
     }
 
     [Fact]
