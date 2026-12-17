@@ -3167,7 +3167,9 @@ public partial class Organisation : AggregateRoot
 
     public void Apply(OrganisationLocationRemoved evnt)
     {
-        State.OrganisationLocations.Remove(State.OrganisationLocations[evnt.OrganisationLocationId]);
+        // First, not Single: locations added without id (validation gap) can share Guid.Empty; each removal removes one.
+        State.OrganisationLocations.Remove(
+            State.OrganisationLocations.First(location => location.OrganisationLocationId == evnt.OrganisationLocationId));
     }
 
     public void Apply(KboLegalEntityTypeAdded evnt)
