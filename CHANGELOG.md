@@ -1,3 +1,11 @@
+## [1.348.7](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.6...v1.348.7) (2026-12-23)
+
+
+### Bug Fixes
+
+* **or-3910:** never limit an algemeen beheerder to an OVO scope in organisation lists ([f01f8cd](https://github.com/informatievlaanderen/organisation-registry/commit/f01f8cdd63afdae1f3d6a4c259e7f776fc466627))
+* **or-3910:** recompute the cached OVO scope when the login's organisation claims change ([5c9b37c](https://github.com/informatievlaanderen/organisation-registry/commit/5c9b37ceb8d5eea7feb1e49f0af769ed162b2a2c))
+
 ## [1.348.6](https://github.com/informatievlaanderen/organisation-registry/compare/v1.348.5...v1.348.6) (2026-12-17)
 
 
