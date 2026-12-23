@@ -15,20 +15,18 @@ public class OrganisationSecurityInformation
     public OrganisationSecurityInformation(
         IList<string> ovoNumbers,
         IList<Guid> organisationIds,
-        IList<Guid> bodyIds,
-        IReadOnlyList<string>? claimedOvoNumbers = null)
+        IList<Guid> bodyIds)
     {
         OvoNumbers = ovoNumbers;
         OrganisationIds = organisationIds;
         BodyIds = bodyIds;
-        ClaimedOvoNumbers = claimedOvoNumbers ?? Array.Empty<string>();
     }
 
     /// <summary>
     /// The OVO numbers of the login (organisation claims) this scope was computed from.
     /// A cached scope is only valid for a login with the same claims.
     /// </summary>
-    public IReadOnlyList<string> ClaimedOvoNumbers { get; } = Array.Empty<string>();
+    public IReadOnlyList<string> ClaimedOvoNumbers { get; init; } = Array.Empty<string>();
 
     public IList<string> OvoNumbers { get; }
 

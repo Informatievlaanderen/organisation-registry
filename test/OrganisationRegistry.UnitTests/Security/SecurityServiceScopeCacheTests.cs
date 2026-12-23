@@ -33,8 +33,10 @@ public class SecurityServiceScopeCacheTests
             .ReturnsAsync(new OrganisationSecurityInformation(
                 new List<string> { OwnOvo },
                 new List<Guid> { CachedOrganisationId },
-                new List<Guid>(),
-                new[] { OwnOvo }));
+                new List<Guid>())
+            {
+                ClaimedOvoNumbers = new[] { OwnOvo },
+            });
     }
 
     [Fact]
