@@ -59,13 +59,18 @@ public class SecurityService : ISecurityService
             .Select(RoleMapping.Map)
             .ToImmutableArray();
 
+        var organisations = GetOrganisations(user);
         var organisationSecurityInformation = await _cache.GetOrAdd(
             cacheKey,
-            async () =>
-            {
-                var organisations = GetOrganisations(user);
-                return await GetSecurityInformation(organisations);
-            });
+            () => GetSecurityInformation(organisations));
+
+        // The cache is per person, not per login: a login with other organisation claims
+        // (e.g. as AlgemeenBeheerder after a DecentraalBeheerder login) must not reuse that scope.
+        if (!organisationSecurityInformation.ClaimedOvoNumbers.SequenceEqual(organisations))
+        {
+            organisationSecurityInformation = await GetSecurityInformation(organisations);
+            _cache.Set(cacheKey, organisationSecurityInformation);
+        }
 
         var permissions = RolePermissionMap.For(roles, _configuration);
 
@@ -204,13 +209,15 @@ public class SecurityService : ISecurityService
             .Distinct()
             .ToListAsync();
 
-        return new OrganisationSecurityInformation(organisationTrees, organisationIds, bodyIds);
+        return new OrganisationSecurityInformation(organisationTrees, organisationIds, bodyIds, ovoNumbers);
     }
 
     private static ImmutableArray<string> GetOrganisations(ClaimsPrincipal user)
     {
         return user.GetClaims(ClaimOrganisation)
             .Select(s => s.ToUpperInvariant())
+            .Distinct()
+            .Order(StringComparer.Ordinal)
             .ToImmutableArray();
     }
 }
