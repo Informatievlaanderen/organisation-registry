@@ -40,18 +40,8 @@ public class SecurityService : ISecurityService
         var firstName = user.GetRequiredClaim(ClaimTypes.GivenName);
         var name = user.GetRequiredClaim(ClaimTypes.Surname);
 
-        // Support both JWT Bearer (ACM-IDM) and OAuth2Introspection (TokenExchange) authentication
-        string cacheKey;
-        if (user.Identity.AuthenticationType == "OAuth2Introspection")
-        {
-            // For TokenExchange authentication, use vo_id as the cache key
-            cacheKey = user.GetRequiredClaim("vo_id");
-        }
-        else
-        {
-            // For JWT Bearer authentication, use ACM ID as the cache key
-            cacheKey = user.GetRequiredClaim(AcmIdmConstants.Claims.AcmId);
-        }
+        // JWT Bearer (ACM-IDM) and OAuth2Introspection (TokenExchange) both carry the person in vo_id.
+        var cacheKey = user.GetRequiredClaim(AcmIdmConstants.Claims.AcmId);
 
         var roles = user
             .GetClaims(ClaimTypes.Role)
@@ -59,18 +49,7 @@ public class SecurityService : ISecurityService
             .Select(RoleMapping.Map)
             .ToImmutableArray();
 
-        var organisations = GetOrganisations(user);
-        var organisationSecurityInformation = await _cache.GetOrAdd(
-            cacheKey,
-            () => GetSecurityInformation(organisations));
-
-        // The cache is per person, not per login: a login with other organisation claims
-        // (e.g. as AlgemeenBeheerder after a DecentraalBeheerder login) must not reuse that scope.
-        if (!organisationSecurityInformation.ClaimedOvoNumbers.SequenceEqual(organisations))
-        {
-            organisationSecurityInformation = await GetSecurityInformation(organisations);
-            _cache.Set(cacheKey, organisationSecurityInformation);
-        }
+        var organisationSecurityInformation = await GetCachedSecurityInformation(cacheKey, GetOrganisations(user));
 
         var permissions = RolePermissionMap.For(roles, _configuration);
 
@@ -175,6 +154,21 @@ public class SecurityService : ISecurityService
         _cache.Expire(acmId);
     }
 
+    /// <summary>
+    /// The cache is per person, not per login: a login with other organisation claims
+    /// (e.g. as AlgemeenBeheerder after a DecentraalBeheerder login) must not reuse that scope.
+    /// </summary>
+    private async Task<OrganisationSecurityInformation> GetCachedSecurityInformation(string cacheKey, ImmutableArray<string> organisations)
+    {
+        var cached = await _cache.GetOrAdd(cacheKey, () => GetSecurityInformation(organisations));
+        if (cached.ClaimedOvoNumbers.SequenceEqual(organisations))
+            return cached;
+
+        var current = await GetSecurityInformation(organisations);
+        _cache.Set(cacheKey, current);
+        return current;
+    }
+
     private async Task<OrganisationSecurityInformation> GetSecurityInformation(ImmutableArray<string> ovoNumbers)
     {
         if (!ovoNumbers.Any())
@@ -209,7 +203,7 @@ public class SecurityService : ISecurityService
             .Distinct()
             .ToListAsync();
 
-        return new OrganisationSecurityInformation(organisationTrees, organisationIds, bodyIds, ovoNumbers);
+        return new OrganisationSecurityInformation(organisationTrees, organisationIds, bodyIds) { ClaimedOvoNumbers = ovoNumbers };
     }
 
     private static ImmutableArray<string> GetOrganisations(ClaimsPrincipal user)

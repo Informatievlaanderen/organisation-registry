@@ -144,16 +144,8 @@ public class OrganisationListQuery : Query<OrganisationListItem, OrganisationLis
                          ((!y.ValidFrom.HasValue || y.ValidFrom <= DateTime.Today) &&
                           (!y.ValidTo.HasValue || y.ValidTo >= DateTime.Today)))));
 
-            // AlgemeenBeheerder/Developer (unrestricted CanManageOrganisation) are never limited to an OVO scope.
-            if (filter.AuthorizedOnly
-                && !_user.HasPermission(Permission.CanManageOrganisation)
-                && _user.OrganisationIds.Any())
-            {
-                // Users with explicit organisation restrictions (e.g. DecentraalBeheerder)
-                // only see organisations in their scope. Users without restrictions see
-                // everything and rely on per-item CanSelect evaluated in the projection.
+            if (filter.AuthorizedOnly && OrganisationScope.LimitsAuthorizedOnlyLists(_user))
                 organisations = organisations.Where(x => _user.OrganisationIds.Contains(x.OrganisationId));
-            }
 
             return organisations;
         }
