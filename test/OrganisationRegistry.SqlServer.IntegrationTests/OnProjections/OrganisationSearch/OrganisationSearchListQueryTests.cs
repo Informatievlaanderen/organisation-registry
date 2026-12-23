@@ -9,6 +9,7 @@ using Api.Infrastructure.Search.Filtering;
 using Api.Infrastructure.Search.Pagination;
 using Api.Infrastructure.Search.Sorting;
 using FluentAssertions;
+using OrganisationRegistry.Infrastructure.Authorization;
 using Microsoft.EntityFrameworkCore;
 using OrganisationRegistry.Organisation.Events;
 using Tests.Shared;
@@ -305,9 +306,38 @@ public class OrganisationSearchListQueryTests : ListViewTestBase
     private async Task<List<OrganisationSearchListQueryResult>> Search(string code, Guid? orafinKeyTypeId = null)
         => await Search(new OrganisationSearchListItemFilter { Code = code }, orafinKeyTypeId);
 
+    /// <summary>
+    /// OR-3910: een algemeen beheerder is nooit beperkt tot een OVO-scope, ook niet wanneer hij
+    /// (bv. door een eerdere login als decentraal beheerder) organisatie-ids heeft.
+    /// </summary>
+    [Fact]
+    public async Task AuthorizedOnlyDoesNotLimitAnAlgemeenBeheerderToItsOrganisations()
+    {
+        await GivenAnOrganisationWithAllCodes();
+
+        var results = await Search(
+            new OrganisationSearchListItemFilter { AuthorizedOnly = true },
+            user: new UserBuilder().AddRoles(Role.AlgemeenBeheerder).AddOrganisationIds(_organisationId).Build());
+
+        results.Select(x => x.Id).Should().Contain([_organisationId, _otherOrganisationId]);
+    }
+
+    [Fact]
+    public async Task AuthorizedOnlyLimitsADecentraalBeheerderToItsOrganisations()
+    {
+        await GivenAnOrganisationWithAllCodes();
+
+        var results = await Search(
+            new OrganisationSearchListItemFilter { AuthorizedOnly = true },
+            user: new UserBuilder().AsDecentraalBeheerder().AddOrganisationIds(_organisationId).Build());
+
+        results.Select(x => x.Id).Should().Contain(_organisationId).And.NotContain(_otherOrganisationId);
+    }
+
     private async Task<List<OrganisationSearchListQueryResult>> Search(
         OrganisationSearchListItemFilter filter,
-        Guid? orafinKeyTypeId = null)
+        Guid? orafinKeyTypeId = null,
+        IUser? user = null)
     {
         await using var context = Context;
 
@@ -318,7 +348,7 @@ public class OrganisationSearchListQueryTests : ListViewTestBase
 
         var query = new OrganisationSearchListQuery(
             context,
-            new UserBuilder().Build(),
+            user ?? new UserBuilder().Build(),
             configuration);
 
         var paged = query.Fetch(
