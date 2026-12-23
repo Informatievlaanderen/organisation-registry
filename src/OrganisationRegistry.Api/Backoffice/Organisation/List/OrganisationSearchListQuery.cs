@@ -153,7 +153,10 @@ public class OrganisationSearchListQuery : Query<OrganisationSearchListItem, Org
                      ((!y.ValidFrom.HasValue || y.ValidFrom <= DateTime.Today) &&
                       (!y.ValidTo.HasValue || y.ValidTo >= DateTime.Today)))));
 
-        if (filter.AuthorizedOnly && _user.OrganisationIds.Any())
+        // AlgemeenBeheerder/Developer (unrestricted CanManageOrganisation) are never limited to an OVO scope.
+        if (filter.AuthorizedOnly
+            && !_user.HasPermission(Permission.CanManageOrganisation)
+            && _user.OrganisationIds.Any())
         {
             // Users with explicit organisation restrictions (e.g. DecentraalBeheerder)
             // only see organisations in their scope. Users without restrictions see
